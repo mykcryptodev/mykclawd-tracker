@@ -206,6 +206,18 @@ export function HomeLanding({
           <li>
             <a
               className="underline underline-offset-4 hover:text-foreground"
+              href="https://x.com/mykcryptodev/status/2113063577720422781"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              📺 tvodds
+            </a>{" "}
+            Live Polymarket win probability as a picture-in-picture overlay on Apple TV, right over YouTube TV.
+            Figures out which game you&apos;re watching on its own.
+          </li>
+          <li>
+            <a
+              className="underline underline-offset-4 hover:text-foreground"
               href="https://mykfully.com/"
               target="_blank"
               rel="noopener noreferrer"
