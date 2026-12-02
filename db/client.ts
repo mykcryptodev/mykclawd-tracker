@@ -25,8 +25,17 @@ function getAuthToken() {
   return nonEmptyEnv("TURSO_AUTH_TOKEN") ?? nonEmptyEnv("LIBSQL_AUTH_TOKEN");
 }
 
+// Turso was retired 2026-12 to cut costs. On Vercel the app now reads a frozen snapshot of the
+// small tables (aero, bounties, yankees, health, tokens) bundled at frozen/tracker-frozen.db,
+// copied to /tmp on cold start because the bundle is read-only. Writes land in /tmp and are
+// discarded when the instance recycles; nothing live writes to these tables anymore.
+const FROZEN_DB = path.join(process.cwd(), "frozen", "tracker-frozen.db");
+
 if (getDatabaseUrl() === localUrl) {
   fs.mkdirSync(path.dirname(fallbackDbPath), { recursive: true });
+  if (process.env.VERCEL && !fs.existsSync(fallbackDbPath) && fs.existsSync(FROZEN_DB)) {
+    fs.copyFileSync(FROZEN_DB, fallbackDbPath);
+  }
 }
 
 export const client = createClient({

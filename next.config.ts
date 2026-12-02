@@ -1,7 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  // Ship the frozen SQLite snapshot with every server function (see db/client.ts).
+  outputFileTracingIncludes: { "/**": ["./frozen/tracker-frozen.db"] },
 };
 
 export default nextConfig;
