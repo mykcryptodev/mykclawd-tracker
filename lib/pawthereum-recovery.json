@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20T16:10:00Z",
+  "updatedAt": "2026-12-20T17:05:00Z",
   "summary": "The Pawthereum endowment's ~$117K in Mamo is stuck in Moonwell's Base USDC market, which has been 100% utilized with bad debt since the August MAMO exploit. Mamo's automation can only migrate the position all at once, and withdrawals are first-come-first-served against bots. Plan: sell the top of the position into existing KyberSwap bids at ~92¢, post our own asks for the rest, and run a same-block redeem watcher for any repayment — all through an audited contract that can only pay the Safe.",
   "addresses": {
     "safe": "0x10f76316eB9f132a72E62481018F00cfEe326E15",
@@ -12,7 +12,312 @@
     "claimUsd": 117381.06,
     "asOf": "2026-12-20"
   },
-  "recoveries": [],
+  "recoveries": [
+    {
+      "id": "sell-1",
+      "date": "2026-12-20",
+      "method": "Kyber sell #1 (98.5¢)",
+      "claimUsd": 2500.02,
+      "receivedUsd": 2461.95,
+      "tx": "0xfdef0b9dd338e063f36e3a2ccfe9e1e94dcd34c382facdb6c5da5382ad607146"
+    },
+    {
+      "id": "sell-2",
+      "date": "2026-12-20",
+      "method": "Kyber sell #2 (97.5¢)",
+      "claimUsd": 2500.0,
+      "receivedUsd": 2437.33,
+      "tx": "0x0c565196b74b0e9a4ee22eac722bb7b399b4df2a0b839726eb42ff037389ef2a"
+    },
+    {
+      "id": "sell-3",
+      "date": "2026-12-20",
+      "method": "Kyber sell #3 (96.9¢)",
+      "claimUsd": 2500.0,
+      "receivedUsd": 2422.33,
+      "tx": "0x728490b48041dc3d5b77b32e24a2ac61cf8b1675bb151fb7dff6c567481b9df1"
+    },
+    {
+      "id": "sell-4",
+      "date": "2026-12-20",
+      "method": "Kyber sell #4 (96.4¢)",
+      "claimUsd": 2500.0,
+      "receivedUsd": 2410.0,
+      "tx": "0x55a81536bd052e8a1ea5db7426b7f79bcd66f946bd67be70668cadf574212fcb"
+    },
+    {
+      "id": "sell-5",
+      "date": "2026-12-20",
+      "method": "Kyber sell #5 (96.3¢)",
+      "claimUsd": 2500.0,
+      "receivedUsd": 2408.09,
+      "tx": "0x30abaf1158eb8ba5ebd2e4841a1bdeca41fba43f3ccb9521c86a67af66a6b74a"
+    },
+    {
+      "id": "sell-6",
+      "date": "2026-12-20",
+      "method": "Kyber sell #6 (96.3¢)",
+      "claimUsd": 2500.0,
+      "receivedUsd": 2407.65,
+      "tx": "0xab9d2d80beccc65e9639c531329c168c13104cca715f46b5949c0f2011dfaad1"
+    },
+    {
+      "id": "sell-7",
+      "date": "2026-12-20",
+      "method": "Kyber sell #7 (96.3¢)",
+      "claimUsd": 2500.0,
+      "receivedUsd": 2407.64,
+      "tx": "0x0f55ec8c8e84150f98918faf8806c61896a7050d6977b548bb08060c098dd776"
+    },
+    {
+      "id": "sell-8",
+      "date": "2026-12-20",
+      "method": "Kyber sell #8 (96.3¢)",
+      "claimUsd": 2500.0,
+      "receivedUsd": 2407.28,
+      "tx": "0xac5981a3a08c587e98dfe0e4dee3631adab5bdac4be2078eac978327b70927f8"
+    },
+    {
+      "id": "sell-9",
+      "date": "2026-12-20",
+      "method": "Kyber sell #9 (96.1¢)",
+      "claimUsd": 2500.0,
+      "receivedUsd": 2401.81,
+      "tx": "0xf6e2680d371e59bc3e3030c953a896710d50f36bc9520a063e113f4628e89e84"
+    },
+    {
+      "id": "sell-10",
+      "date": "2026-12-20",
+      "method": "Kyber sell #10 (93.4¢)",
+      "claimUsd": 2500.0,
+      "receivedUsd": 2335.99,
+      "tx": "0x24bee4aff70534b39446c7e1e536fd0d41ca18231a75d31e1124a90289e09146"
+    },
+    {
+      "id": "sell-11",
+      "date": "2026-12-20",
+      "method": "Kyber sell #11 (92.8¢)",
+      "claimUsd": 2500.0,
+      "receivedUsd": 2320.66,
+      "tx": "0xf0abd698dc0d50cecb5a588fb9ee2b1a7956d6d6bde447d4ce5bad7ed94bd38b"
+    },
+    {
+      "id": "sell-12",
+      "date": "2026-12-20",
+      "method": "Kyber sell #12 (92.8¢)",
+      "claimUsd": 2500.0,
+      "receivedUsd": 2320.66,
+      "tx": "0x7c88127c0e31cc2b3026fb689505bbbae358bf665abb617958b587d2f4d0d63b"
+    },
+    {
+      "id": "sell-13",
+      "date": "2026-12-20",
+      "method": "Kyber sell #13 (92.8¢)",
+      "claimUsd": 1000.0,
+      "receivedUsd": 928.26,
+      "tx": "0x0afb19dbcbe82a44919fac08f80ef28498d9463ac48860c35c282dc5c1375ad6"
+    },
+    {
+      "id": "sell-14",
+      "date": "2026-12-20",
+      "method": "Kyber sell #14 (92.8¢)",
+      "claimUsd": 500.0,
+      "receivedUsd": 464.13,
+      "tx": "0xcf04e28388e03693ba95f8f16c98d968474ceb436c281be2f3b4a66e3c211621"
+    },
+    {
+      "id": "sell-15",
+      "date": "2026-12-20",
+      "method": "Kyber sell #15 (90.9¢)",
+      "claimUsd": 2500.0,
+      "receivedUsd": 2272.69,
+      "tx": "0x665e84d8c578b5567af02e975a7441165f940ea7375d37717545285905fc2910"
+    },
+    {
+      "id": "sell-16",
+      "date": "2026-12-20",
+      "method": "Kyber sell #16 (95.9¢)",
+      "claimUsd": 500.0,
+      "receivedUsd": 479.31,
+      "tx": "0x7fb6a9a7a15a60a41a093ed65f706bcbd0ede6cfc5942587701a9d8a57abd764"
+    },
+    {
+      "id": "sell-17",
+      "date": "2026-12-20",
+      "method": "Kyber sell #17 (91.7¢)",
+      "claimUsd": 2500.0,
+      "receivedUsd": 2291.95,
+      "tx": "0x235e10c3547fb45308525a94b6a3db74d3819c9db4d3c6911b29cd8e79798ef8"
+    },
+    {
+      "id": "sell-18",
+      "date": "2026-12-20",
+      "method": "Kyber sell #18 (90.7¢)",
+      "claimUsd": 2500.0,
+      "receivedUsd": 2268.01,
+      "tx": "0x998bfd9a16d6cfc292b83e45416e77ade185956ca3996f7c0422603d9b80f506"
+    },
+    {
+      "id": "sell-19",
+      "date": "2026-12-20",
+      "method": "Kyber sell #19 (91.0¢)",
+      "claimUsd": 2500.0,
+      "receivedUsd": 2275.56,
+      "tx": "0xca1082225d2325c637865015ff660bf33abf34ce5fb35f282061a73c4e0e11af"
+    },
+    {
+      "id": "sell-20",
+      "date": "2026-12-20",
+      "method": "Kyber sell #20 (92.8¢)",
+      "claimUsd": 2500.0,
+      "receivedUsd": 2321.14,
+      "tx": "0x2f71472475ac5303734aa8d4096335672fec475fa5f4b794220692eeb6712e6d"
+    },
+    {
+      "id": "sell-21",
+      "date": "2026-12-20",
+      "method": "Kyber sell #21 (91.2¢)",
+      "claimUsd": 2500.0,
+      "receivedUsd": 2281.05,
+      "tx": "0xc98faffdb9df528e08a947295723503166039112a9db87682f1daa00b0bafb2b"
+    },
+    {
+      "id": "sell-22",
+      "date": "2026-12-20",
+      "method": "Kyber sell #22 (90.7¢)",
+      "claimUsd": 2500.0,
+      "receivedUsd": 2267.9,
+      "tx": "0xbe2b36ac3df033e444ea6d81945d9b0d8639e70a88b8b3d805baffbb23f4f026"
+    },
+    {
+      "id": "sell-23",
+      "date": "2026-12-20",
+      "method": "Kyber sell #23 (90.7¢)",
+      "claimUsd": 2500.0,
+      "receivedUsd": 2266.64,
+      "tx": "0x0fb62abf7e21191eb18a149fe3d29b10d43e1ce4bea20bccc463111accd0619e"
+    },
+    {
+      "id": "sell-24",
+      "date": "2026-12-20",
+      "method": "Kyber sell #24 (90.6¢)",
+      "claimUsd": 2500.0,
+      "receivedUsd": 2266.22,
+      "tx": "0xaa0312c0de9771baa01605c5264214de0827757ed67659a917b0b0291558712e"
+    },
+    {
+      "id": "sell-25",
+      "date": "2026-12-20",
+      "method": "Kyber sell #25 (91.0¢)",
+      "claimUsd": 2500.0,
+      "receivedUsd": 2274.45,
+      "tx": "0xc2bc9a99a8dffa88260d10a270d578ca7c3cbf11c231eac11ed98e424b0f1b3b"
+    },
+    {
+      "id": "sell-26",
+      "date": "2026-12-20",
+      "method": "Kyber sell #26 (90.7¢)",
+      "claimUsd": 2500.0,
+      "receivedUsd": 2266.37,
+      "tx": "0x783d9cbddd9e3b47042e2e116d5d7099b85f1fb43a3939a6a7fd85e5dbcbaa00"
+    },
+    {
+      "id": "sell-27",
+      "date": "2026-12-20",
+      "method": "Kyber sell #27 (90.8¢)",
+      "claimUsd": 500.0,
+      "receivedUsd": 453.87,
+      "tx": "0x165ce67858cc4f2a781426315b2aefa50e11212d3c4bf290c3b5fa5cee5690f1"
+    },
+    {
+      "id": "sell-28",
+      "date": "2026-12-20",
+      "method": "Kyber sell #28 (90.6¢)",
+      "claimUsd": 2500.0,
+      "receivedUsd": 2265.61,
+      "tx": "0xf8a611cfddd69d4ab668ee119021113323512fdc40cc0eec9e35b8935d2b0eac"
+    },
+    {
+      "id": "sell-29",
+      "date": "2026-12-20",
+      "method": "Kyber sell #29 (90.5¢)",
+      "claimUsd": 2500.0,
+      "receivedUsd": 2263.65,
+      "tx": "0x6b9bdb6ba917ac244f5284c0b0a331ba607cf26dbbfa134532f825f0daf93de4"
+    },
+    {
+      "id": "sell-30",
+      "date": "2026-12-20",
+      "method": "Kyber sell #30 (90.5¢)",
+      "claimUsd": 2500.0,
+      "receivedUsd": 2263.65,
+      "tx": "0x9bc99e4ec3d36444d99dfcedab303df24687d1f0836dca0cab117637d17f36da"
+    },
+    {
+      "id": "sell-31",
+      "date": "2026-12-20",
+      "method": "Kyber sell #31 (90.5¢)",
+      "claimUsd": 2500.0,
+      "receivedUsd": 2263.65,
+      "tx": "0x0cd64f8aab98d610d8e6bce53a1bcdcc4c5d4f8f7c42312e6751117b854581b9"
+    },
+    {
+      "id": "sell-32",
+      "date": "2026-12-20",
+      "method": "Kyber sell #32 (90.8¢)",
+      "claimUsd": 1000.0,
+      "receivedUsd": 907.54,
+      "tx": "0xa1991ee7032888f1dbc605cae59f079b66bcea48dc9c79b49cc2799cb78eb09b"
+    },
+    {
+      "id": "sell-33",
+      "date": "2026-12-20",
+      "method": "Kyber sell #33 (90.5¢)",
+      "claimUsd": 2500.0,
+      "receivedUsd": 2263.65,
+      "tx": "0x83de45349cee85e75678cee774f35a9a734912fbd6ecab3be38be9388b2a45c0"
+    },
+    {
+      "id": "sell-34",
+      "date": "2026-12-20",
+      "method": "Kyber sell #34 (90.5¢)",
+      "claimUsd": 1000.0,
+      "receivedUsd": 905.46,
+      "tx": "0xcaa75798ba1731f393fa52f6c5ff6be55b6001db166edc200512d50795670c95"
+    },
+    {
+      "id": "sell-35",
+      "date": "2026-12-20",
+      "method": "Kyber sell #35 (90.5¢)",
+      "claimUsd": 500.0,
+      "receivedUsd": 452.73,
+      "tx": "0xef1eef6c0c2f66aa59435e5f6e95edf5489090eaf3917f108fc96645ec4dd6d5"
+    },
+    {
+      "id": "sell-36",
+      "date": "2026-12-20",
+      "method": "Kyber sell #36 (89.5¢)",
+      "claimUsd": 1000.0,
+      "receivedUsd": 894.83,
+      "tx": "0x958f0c6848be6e8cc95439f1c6e9b1fb04baf4e3008cee83ab91b1832a87b400"
+    },
+    {
+      "id": "sell-37",
+      "date": "2026-12-20",
+      "method": "Kyber sell #37 (90.3¢)",
+      "claimUsd": 1000.0,
+      "receivedUsd": 902.83,
+      "tx": "0x088f754cb44e4b3b29ebf65d011edc9fabe058115735a61b2c7ef232884ee631"
+    },
+    {
+      "id": "sell-38",
+      "date": "2026-12-20",
+      "method": "Kyber sell #38 (90.2¢)",
+      "claimUsd": 1000.0,
+      "receivedUsd": 902.34,
+      "tx": "0xf6a0c0610378b14a16dc509d59720bf277faa432010358684b39b4cbe7abca94"
+    }
+  ],
   "steps": [
     {
       "id": "diagnose",
@@ -144,19 +449,25 @@
     {
       "id": "recover",
       "title": "Move the mUSDC into the contract",
-      "status": "in_progress",
-      "summary": "Waiting on the Safe: recoverERC20(mUSDC, MamoExit, 473254419022784) on the Mamo strategy, 2 of 4 signers.",
+      "status": "done",
+      "summary": "Safe executed recoverERC20: the full 473254419022784 mUSDC (~$117.4K claim) moved into MamoExit.",
       "results": [],
-      "links": []
+      "links": [
+        {
+          "label": "Safe tx",
+          "url": "https://basescan.org/tx/0x1af875dbca2d7d82d2866513293d65db66458b1c9c342a55acebf2d7b0bbd373"
+        }
+      ]
     },
     {
       "id": "sell",
       "title": "Sell into Kyber bids — nothing below 88¢",
-      "status": "pending",
-      "summary": "Rule: no dollar of claim sells below 88¢. The contract floor checks each sale's average, so sales go out in ~$2.5K chunks that must each clear 88¢; selling stops at the first chunk that can't.",
+      "status": "done",
+      "summary": "Sold in 38 chunks, each required to clear 88¢ on its own; stopped when even a $500 chunk quoted below 88¢.",
       "results": [
-        "Live curve (14:50 UTC): marginal price stays ≥88¢ up to ~$73.75K of claim → ~$68,300 USDC",
-        "Beyond that the next bids are 87¢ and falling to ~15¢, so the remaining ~$43.6K is held"
+        "Sold $78,000 of claim → $72,405 USDC to the Safe (avg 92.8¢)",
+        "Chunk prices ranged 98.5¢ → ~90¢; none below 88¢",
+        "Remaining in MamoExit: ~$39,390 of claim, held for the ask ladder and redeem watcher"
       ],
       "links": []
     },
