@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20T15:10:00Z",
+  "updatedAt": "2026-12-20T15:15:00Z",
   "summary": "The Pawthereum endowment's ~$117K in Mamo is stuck in Moonwell's Base USDC market, which has been 100% utilized with bad debt since the August MAMO exploit. Mamo's automation can only migrate the position all at once, and withdrawals are first-come-first-served against bots. Plan: sell the top of the position into existing KyberSwap bids at ~92¢, post our own asks for the rest, and run a same-block redeem watcher for any repayment — all through an audited contract that can only pay the Safe.",
   "addresses": {
     "safe": "0x10f76316eB9f132a72E62481018F00cfEe326E15",
@@ -153,10 +153,13 @@
     },
     {
       "id": "asks",
-      "title": "Post asks (≥88¢) for the remaining ~$43.6K",
+      "title": "Ladder asks for the remaining ~$43.6K",
       "status": "pending",
-      "summary": "Our own Kyber limit orders above the floor, signed by the contract via EIP-1271.",
-      "results": [],
+      "summary": "Hold the rest in the contract and list it as a ladder of asks: ⅓ at 98.8¢, ⅓ at 95¢, ⅓ at 92¢. Unfilled asks are just holding: the mUSDC keeps accruing, repayments are still redeemed at par first, and the Safe can withdraw any time. Orders expire weekly and are re-posted automatically.",
+      "results": [
+        "If all rungs fill: ≈$41.5K → total ≈$109.8K of $117.4K (~94%)",
+        "Fills need new buyers at those prices; today's demand at ≥88¢ is consumed by the chunked sale"
+      ],
       "links": []
     },
     {
