@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20T14:10:00Z",
+  "updatedAt": "2026-12-20T14:45:00Z",
   "summary": "The Pawthereum endowment's ~$117K in Mamo is stuck in Moonwell's Base USDC market, which has been 100% utilized with bad debt since the August MAMO exploit. Mamo's automation can only migrate the position all at once, and withdrawals are first-come-first-served against bots. Plan: sell the top of the position into existing KyberSwap bids at ~92¢, post our own asks for the rest, and run a same-block redeem watcher for any repayment — all through an audited contract that can only pay the Safe.",
   "addresses": {
     "safe": "0x10f76316eB9f132a72E62481018F00cfEe326E15",
@@ -28,7 +28,10 @@
         "The \"$250K\" was the one-off MIP-X66 reserve repayment (Sept 7), drained by bots in seconds"
       ],
       "links": [
-        { "label": "Moonwell forum: fair withdrawal request", "url": "https://forum.moonwell.fi/t/governance-request-fair-withdrawal-mechanism-for-the-illiquid-base-musdc-market/2230" }
+        {
+          "label": "Moonwell forum: fair withdrawal request",
+          "url": "https://forum.moonwell.fi/t/governance-request-fair-withdrawal-mechanism-for-the-illiquid-base-musdc-market/2230"
+        }
       ]
     },
     {
@@ -55,34 +58,62 @@
         "Redirected proceeds, below-floor sales and operator withdrawals all revert"
       ],
       "links": [
-        { "label": "Source (GitHub)", "url": "https://github.com/mykclawd/mamo-exit" }
+        {
+          "label": "Source (GitHub)",
+          "url": "https://github.com/mykclawd/mamo-exit"
+        }
       ]
     },
     {
       "id": "audit-1",
       "title": "Security audit, round 1",
-      "status": "in_progress",
+      "status": "done",
       "summary": "One Dollar Audit job 1329 on commit dc31d07.",
-      "results": ["Paid 1 USDC; auditor started 13:33 UTC, estimated done ~21:30 UTC"],
+      "results": [
+        "0 Critical · 0 High · 5 Medium · 9 Low · 7 Informational",
+        "No path below the price floor found; Mediums were about what a stolen operator key or a taker could do within it"
+      ],
       "links": [
-        { "label": "Audit job 1329", "url": "https://onedollaraudit.com/audit/1329" },
-        { "label": "Payment tx", "url": "https://basescan.org/tx/0x78784b2fcbed0b28f6822e91a8d91e16e1b16ed27a65e17f9cc042eeec59f364" }
+        {
+          "label": "Audit report (job 1329)",
+          "url": "https://leftclaw.services/result/1329.html"
+        },
+        {
+          "label": "Payment tx",
+          "url": "https://basescan.org/tx/0x78784b2fcbed0b28f6822e91a8d91e16e1b16ed27a65e17f9cc042eeec59f364"
+        }
       ]
     },
     {
       "id": "audit-2",
       "title": "Fix findings, audit round 2",
-      "status": "pending",
-      "summary": "Fix any high-severity findings, rerun fork tests, then commission a second audit.",
-      "results": [],
-      "links": []
+      "status": "in_progress",
+      "summary": "Fixed all 5 Mediums and most Lows in v2 (commit 9a98fe2); fix review is job 1330.",
+      "results": [
+        "Maker orders re-checked on every fill (expiry, epoch, floor, no Moonwell cash)",
+        "Router calls decoded and whitelisted; daily operator cap; pause",
+        "Sales redeem any Moonwell cash at par first",
+        "24/24 Base fork tests pass; live $75K sale → $69,415 to the Safe"
+      ],
+      "links": [
+        {
+          "label": "Audit job 1330",
+          "url": "https://onedollaraudit.com/audit/1330"
+        },
+        {
+          "label": "v2 source",
+          "url": "https://github.com/mykclawd/mamo-exit/tree/9a98fe2d63e39af69cbde6161b8517f2572f87e9"
+        }
+      ]
     },
     {
       "id": "deploy",
       "title": "Deploy and verify the contract",
       "status": "pending",
       "summary": "Deploy with the Safe as owner and an 88¢ floor; verify source.",
-      "results": ["Operator gas funded: 0.000937 ETH (≈18× expected deploy + sell cost)"],
+      "results": [
+        "Operator gas funded: 0.000937 ETH (≈18× expected deploy + sell cost)"
+      ],
       "links": []
     },
     {
