@@ -6,7 +6,8 @@ import { Badge } from "@/components/ui/badge";
 import { CumulativeChart } from "@/components/pawthereum/cumulative-chart";
 import { ExplainerLightbox } from "@/components/pawthereum/explainer-lightbox";
 import { ExternalLinkIcon, TrophyIcon, RadioIcon } from "lucide-react";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { PawthereumTabs } from "@/components/pawthereum/pawthereum-tabs";
+import { TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { RecoveryTab, type RecoveryData } from "@/components/pawthereum/recovery-tab";
 import { getRecoveryLive } from "@/lib/pawthereum-recovery-live";
 import donationsData from "@/lib/pawthereum-donations.json";
@@ -460,7 +461,7 @@ export default async function PawthereumPage() {
       <SidebarInset>
         <SiteHeader title="Pawthereum Donations" showSync={false} />
         <div className="flex flex-1 flex-col gap-6 p-4 md:p-6">
-          <Tabs defaultValue="donations" className="gap-6">
+          <PawthereumTabs>
             <TabsList>
               <TabsTrigger value="donations">Donations</TabsTrigger>
               <TabsTrigger value="recovery">Endowment recovery</TabsTrigger>
@@ -550,7 +551,7 @@ export default async function PawthereumPage() {
             <TabsContent value="recovery">
               <RecoveryTab data={recovery} live={live} />
             </TabsContent>
-          </Tabs>
+          </PawthereumTabs>
         </div>
       </SidebarInset>
     </SidebarProvider>
