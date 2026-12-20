@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20T14:55:00Z",
+  "updatedAt": "2026-12-20T15:20:00Z",
   "summary": "The Pawthereum endowment's ~$117K in Mamo is stuck in Moonwell's Base USDC market, which has been 100% utilized with bad debt since the August MAMO exploit. Mamo's automation can only migrate the position all at once, and withdrawals are first-come-first-served against bots. Plan: sell the top of the position into existing KyberSwap bids at ~92¢, post our own asks for the rest, and run a same-block redeem watcher for any repayment — all through an audited contract that can only pay the Safe.",
   "addresses": {
     "safe": "0x10f76316eB9f132a72E62481018F00cfEe326E15",
@@ -87,22 +87,21 @@
     {
       "id": "audit-2",
       "title": "Fix findings, audit round 2",
-      "status": "in_progress",
-      "summary": "Fixed all 5 Mediums and most Lows in v2 (commit 9a98fe2); fix review is job 1330.",
+      "status": "done",
+      "summary": "Round 2 (job 1330) verified the round-1 fixes; found 2 Mediums in the new maker-order cash guard. Fixed in v3.",
       "results": [
-        "Maker orders re-checked on every fill (expiry, epoch, floor, no Moonwell cash)",
-        "Router calls decoded and whitelisted; daily operator cap; pause",
-        "Sales redeem any Moonwell cash at par first",
-        "24/24 Base fork tests pass; live $75K sale → $69,415 to the Safe"
+        "Round 2: 0 Critical · 0 High · 2 Medium · 5 Low · 9 Info; no path below the floor, no proceeds to anyone but the Safe",
+        "v3 fixes: dust threshold so 1 wei can't switch off asks; asks refuse fills in any block that touched Moonwell (blocks drain-and-restore); router flags locked (no simple-swap mode); clear error if cash was redeemed mid-sale",
+        "29/29 Base fork tests pass; live $75K sale → $69,413 to the Safe"
       ],
       "links": [
         {
-          "label": "Audit job 1330",
-          "url": "https://onedollaraudit.com/audit/1330"
+          "label": "Round 2 report (job 1330)",
+          "url": "https://leftclaw.services/result/1330.html"
         },
         {
-          "label": "v2 source",
-          "url": "https://github.com/mykclawd/mamo-exit/tree/9a98fe2d63e39af69cbde6161b8517f2572f87e9"
+          "label": "v3 source",
+          "url": "https://github.com/mykclawd/mamo-exit"
         }
       ]
     },
