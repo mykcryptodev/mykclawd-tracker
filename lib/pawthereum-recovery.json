@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20T17:10:00Z",
+  "updatedAt": "2026-12-20T20:40:00Z",
   "summary": "The Pawthereum endowment's ~$117K in Mamo is stuck in Moonwell's Base USDC market, which has been 100% utilized with bad debt since the August MAMO exploit. Mamo's automation can only migrate the position all at once, and withdrawals are first-come-first-served against bots. Plan: sell the top of the position into existing KyberSwap bids at ~92¢, post our own asks for the rest, and run a same-block redeem watcher for any repayment — all through an audited contract that can only pay the Safe.",
   "addresses": {
     "safe": "0x10f76316eB9f132a72E62481018F00cfEe326E15",
@@ -471,7 +471,7 @@
       "id": "sell",
       "title": "Sell into Kyber bids — nothing below 88¢",
       "status": "done",
-      "summary": "Sold in 38 chunks, each required to clear 88¢ on its own; stopped when even a $500 chunk quoted below 88¢.",
+      "summary": "Sold in 39 chunks, each required to clear 88¢ on its own; stopped when even a $500 chunk quoted below 88¢.",
       "results": [
         "Sold $79,990 of claim → $74,223 USDC to the Safe (avg 92.8¢) across 39 chunks",
         "Chunk prices ranged 98.5¢ → ~90¢; none below 88¢",
@@ -481,12 +481,13 @@
     },
     {
       "id": "asks",
-      "title": "Ladder asks for the remaining ~$43.6K",
+      "title": "Ladder asks for the remaining ~$37.4K",
       "status": "pending",
       "summary": "Hold the rest in the contract and list it as a ladder of asks: ⅓ at 98.8¢, ⅓ at 95¢, ⅓ at 92¢. Unfilled asks are just holding: the mUSDC keeps accruing, repayments are still redeemed at par first, and the Safe can withdraw any time. Orders expire weekly and are re-posted automatically.",
       "results": [
-        "If all rungs fill: ≈$41.5K → total ≈$109.8K of $117.4K (~94%)",
-        "Fills need new buyers at those prices; today's demand at ≥88¢ is consumed by the chunked sale"
+        "If all rungs fill: ≈$35.6K → total ≈$109.9K of $117.4K (~93.6%)",
+        "Fills need new buyers at those prices; today's ≥88¢ demand was consumed by the chunked sale",
+        "First: a ~$10 test ask after the 00:00 UTC cap reset to confirm Kyber accepts our contract as maker"
       ],
       "links": []
     },
