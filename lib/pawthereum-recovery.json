@@ -1,0 +1,129 @@
+{
+  "updatedAt": "2026-12-20T14:10:00Z",
+  "summary": "The Pawthereum endowment's ~$117K in Mamo is stuck in Moonwell's Base USDC market, which has been 100% utilized with bad debt since the August MAMO exploit. Mamo's automation can only migrate the position all at once, and withdrawals are first-come-first-served against bots. Plan: sell the top of the position into existing KyberSwap bids at ~92¢, post our own asks for the rest, and run a same-block redeem watcher for any repayment — all through an audited contract that can only pay the Safe.",
+  "addresses": {
+    "safe": "0x10f76316eB9f132a72E62481018F00cfEe326E15",
+    "strategy": "0xa5cf54d5ee226f695bc6ad2931f9520d0f2c1b53",
+    "mToken": "0xEdc817A28E8B93B03976FBd4a3dDBc9f7D176c22",
+    "exitContract": null,
+    "operator": "0x9CC7fbd5463282bE98295a20bF5D100021700f68"
+  },
+  "baseline": {
+    "claimUsd": 117381.06,
+    "asOf": "2026-12-20"
+  },
+  "recoveries": [],
+  "steps": [
+    {
+      "id": "diagnose",
+      "title": "Diagnose why withdrawals fail",
+      "status": "done",
+      "summary": "Read the Mamo strategy source and 30 days of Moonwell market events.",
+      "results": [
+        "Position: 473,254,419,022,784 raw mUSDC ≈ $117,381 claim; $5 in the Morpho vault",
+        "Market cash $0 against ~$6.06M borrowed — 100% utilized, new borrows paused",
+        "30-day inflow ≈ $3.6K (repays $2.6K, liquidations $1.2K, deposits $0.3K), taken by bots within 1 block",
+        "Mamo's updatePosition redeems the whole balance or nothing, so it needs ≥$117K free cash at once",
+        "In-app withdraw can't work: the strategy split is 100% vault / 0% Moonwell",
+        "The \"$250K\" was the one-off MIP-X66 reserve repayment (Sept 7), drained by bots in seconds"
+      ],
+      "links": [
+        { "label": "Moonwell forum: fair withdrawal request", "url": "https://forum.moonwell.fi/t/governance-request-fair-withdrawal-mechanism-for-the-illiquid-base-musdc-market/2230" }
+      ]
+    },
+    {
+      "id": "market",
+      "title": "Find exit liquidity",
+      "status": "done",
+      "summary": "KyberSwap limit-order makers bid for mUSDC below par.",
+      "results": [
+        "25 bids from ~9 makers: ~$73K USDC at 88–99¢ per $1 of claim",
+        "Selling $75K of claim → ~$69,415 (92.6¢); beyond ~$80K bids fall to 15–50¢",
+        "Estimated hold value if losses are shared pro-rata: ~60¢ (low–moderate confidence)"
+      ],
+      "links": []
+    },
+    {
+      "id": "contract",
+      "title": "Build the MamoExit contract",
+      "status": "done",
+      "summary": "Owner is the Safe; an operator key can only sell above a price floor, with all USDC paid to the Safe.",
+      "results": [
+        "Three exits: take Kyber bids, post our own Kyber asks (EIP-1271), redeem from Moonwell when cash appears",
+        "13/13 Base fork tests pass",
+        "Fork sale of $80K claim through Kyber's live route delivered $73,324 to the Safe",
+        "Redirected proceeds, below-floor sales and operator withdrawals all revert"
+      ],
+      "links": [
+        { "label": "Source (GitHub)", "url": "https://github.com/mykclawd/mamo-exit" }
+      ]
+    },
+    {
+      "id": "audit-1",
+      "title": "Security audit, round 1",
+      "status": "in_progress",
+      "summary": "One Dollar Audit job 1329 on commit dc31d07.",
+      "results": ["Paid 1 USDC; auditor started 13:33 UTC, estimated done ~21:30 UTC"],
+      "links": [
+        { "label": "Audit job 1329", "url": "https://onedollaraudit.com/audit/1329" },
+        { "label": "Payment tx", "url": "https://basescan.org/tx/0x78784b2fcbed0b28f6822e91a8d91e16e1b16ed27a65e17f9cc042eeec59f364" }
+      ]
+    },
+    {
+      "id": "audit-2",
+      "title": "Fix findings, audit round 2",
+      "status": "pending",
+      "summary": "Fix any high-severity findings, rerun fork tests, then commission a second audit.",
+      "results": [],
+      "links": []
+    },
+    {
+      "id": "deploy",
+      "title": "Deploy and verify the contract",
+      "status": "pending",
+      "summary": "Deploy with the Safe as owner and an 88¢ floor; verify source.",
+      "results": ["Operator gas funded: 0.000937 ETH (≈18× expected deploy + sell cost)"],
+      "links": []
+    },
+    {
+      "id": "recover",
+      "title": "Move the mUSDC into the contract",
+      "status": "pending",
+      "summary": "Safe transaction: recoverERC20(mUSDC, MamoExit, 473254419022784). Needs 2 of 4 Safe signers.",
+      "results": [],
+      "links": []
+    },
+    {
+      "id": "sell",
+      "title": "Sell the top tranche into Kyber bids",
+      "status": "pending",
+      "summary": "Target ~$75K of claim at ≥92¢ through sellViaRouter; re-quote right before sending.",
+      "results": [],
+      "links": []
+    },
+    {
+      "id": "asks",
+      "title": "Post asks for the remaining ~$42K",
+      "status": "pending",
+      "summary": "Our own Kyber limit orders above the floor, signed by the contract via EIP-1271.",
+      "results": [],
+      "links": []
+    },
+    {
+      "id": "watcher",
+      "title": "Same-block redeem watcher",
+      "status": "pending",
+      "summary": "Watch Flashblocks for repayments or governance reserve injections and call redeemAvailable() in the same block.",
+      "results": [],
+      "links": []
+    },
+    {
+      "id": "governance",
+      "title": "Back a pro-rata withdrawal mechanism",
+      "status": "optional",
+      "summary": "Post the endowment's position in the Moonwell forum thread asking for pro-rata or queued withdrawals.",
+      "results": [],
+      "links": []
+    }
+  ]
+}

@@ -6,7 +6,14 @@ import { Badge } from "@/components/ui/badge";
 import { CumulativeChart } from "@/components/pawthereum/cumulative-chart";
 import { ExplainerLightbox } from "@/components/pawthereum/explainer-lightbox";
 import { ExternalLinkIcon, TrophyIcon, RadioIcon } from "lucide-react";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { RecoveryTab, type RecoveryData } from "@/components/pawthereum/recovery-tab";
+import { getRecoveryLive } from "@/lib/pawthereum-recovery-live";
 import donationsData from "@/lib/pawthereum-donations.json";
+import recoveryData from "@/lib/pawthereum-recovery.json";
+
+// Recovery tab reads live onchain + Kyber data; rebuild at most every 5 minutes.
+export const revalidate = 300;
 
 export const metadata: Metadata = {
   title: "Pawthereum Donations",
@@ -420,8 +427,10 @@ function LivePoll({ current }: { current: CurrentWeek }) {
 
 // ── page ─────────────────────────────────────────────────────────────────────
 
-export default function PawthereumPage() {
+export default async function PawthereumPage() {
   const { totals, current, weeks } = data;
+  const recovery = recoveryData as RecoveryData;
+  const live = await getRecoveryLive(recovery.addresses);
   const chartData = weeks.map((w) => ({
     date: w.pollDate,
     cumulative: w.cumulativeUsd,
@@ -451,86 +460,97 @@ export default function PawthereumPage() {
       <SidebarInset>
         <SiteHeader title="Pawthereum Donations" showSync={false} />
         <div className="flex flex-1 flex-col gap-6 p-4 md:p-6">
+          <Tabs defaultValue="donations" className="gap-6">
+            <TabsList>
+              <TabsTrigger value="donations">Donations</TabsTrigger>
+              <TabsTrigger value="recovery">Endowment recovery</TabsTrigger>
+            </TabsList>
+            <TabsContent value="donations" className="flex flex-col gap-6">
 
-          <p className="max-w-3xl text-sm text-muted-foreground">
-            Every week the{" "}
-            <a
-              href={`https://basescan.org/address/${data.submodule}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-foreground underline underline-offset-2 hover:no-underline"
-            >
-              Pawthereum endowment
-            </a>{" "}
-            yield is claimed on Base, three animal-welfare charities are drawn from Endaoment, and{" "}
-            <a
-              href={`https://x.com/${data.account}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-foreground underline underline-offset-2 hover:no-underline"
-            >
-              @{data.account}
-            </a>{" "}
-            runs a 24-hour poll. The winner receives the full week&apos;s yield onchain via Endaoment —
-            every donation below is a verifiable Base transaction.
-          </p>
-
-          <div className="overflow-hidden rounded-xl border border-border/60 bg-card">
-            <ExplainerLightbox
-              src="/images/pawthereum-explainer.jpg"
-              alt="Pawthereum yield donation flow: endowment yield in Mamo is claimed weekly via the Gnosis Safe submodule, a community poll on X picks an animal shelter, and the donation is executed via Endaoment."
-            />
-          </div>
-
-          <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
-            {stats.map(({ label, value }) => (
-              <div
-                key={label}
-                className="rounded-xl border border-border/60 bg-card px-4 py-4 flex flex-col gap-1"
-              >
-                <p className="text-[11px] uppercase tracking-widest font-medium text-muted-foreground">
-                  {label}
-                </p>
-                <p className="text-2xl font-semibold tabular-nums truncate">{value}</p>
-              </div>
-            ))}
-          </div>
-
-          {weeks.length > 0 && (
-            <div className="rounded-xl border border-border/60 bg-card p-4">
-              <p className="mb-3 text-[11px] uppercase tracking-widest font-medium text-muted-foreground">
-                Cumulative Donated
+              <p className="max-w-3xl text-sm text-muted-foreground">
+                Every week the{" "}
+                <a
+                  href={`https://basescan.org/address/${data.submodule}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-foreground underline underline-offset-2 hover:no-underline"
+                >
+                  Pawthereum endowment
+                </a>{" "}
+                yield is claimed on Base, three animal-welfare charities are drawn from Endaoment, and{" "}
+                <a
+                  href={`https://x.com/${data.account}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-foreground underline underline-offset-2 hover:no-underline"
+                >
+                  @{data.account}
+                </a>{" "}
+                runs a 24-hour poll. The winner receives the full week&apos;s yield onchain via Endaoment —
+                every donation below is a verifiable Base transaction.
               </p>
-              <CumulativeChart data={chartData} />
-            </div>
-          )}
 
-          {current && <LivePoll current={current} />}
-
-          <div className="flex flex-col gap-4">
-            {recentFirst.length === 0 ? (
-              <div className="rounded-xl border border-border/60 bg-card flex flex-col items-center justify-center py-20 text-center px-4">
-                <p className="text-muted-foreground text-sm max-w-sm">
-                  No donations recorded yet.
-                </p>
+              <div className="overflow-hidden rounded-xl border border-border/60 bg-card">
+                <ExplainerLightbox
+                  src="/images/pawthereum-explainer.jpg"
+                  alt="Pawthereum yield donation flow: endowment yield in Mamo is claimed weekly via the Gnosis Safe submodule, a community poll on X picks an animal shelter, and the donation is executed via Endaoment."
+                />
               </div>
-            ) : (
-              recentFirst.map((w) => <WeekCard key={w.pollDate} week={w} />)
-            )}
-          </div>
 
-          <p className="text-[11px] text-muted-foreground">
-            Donations sent from{" "}
-            <a
-              href={`https://basescan.org/address/${data.donationsWallet}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-mono hover:text-foreground transition-colors"
-            >
-              {data.donationsWallet.slice(0, 6)}…{data.donationsWallet.slice(-4)}
-            </a>
-            . Updated weekly after each donation executes.
-          </p>
+              <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
+                {stats.map(({ label, value }) => (
+                  <div
+                    key={label}
+                    className="rounded-xl border border-border/60 bg-card px-4 py-4 flex flex-col gap-1"
+                  >
+                    <p className="text-[11px] uppercase tracking-widest font-medium text-muted-foreground">
+                      {label}
+                    </p>
+                    <p className="text-2xl font-semibold tabular-nums truncate">{value}</p>
+                  </div>
+                ))}
+              </div>
+
+              {weeks.length > 0 && (
+                <div className="rounded-xl border border-border/60 bg-card p-4">
+                  <p className="mb-3 text-[11px] uppercase tracking-widest font-medium text-muted-foreground">
+                    Cumulative Donated
+                  </p>
+                  <CumulativeChart data={chartData} />
+                </div>
+              )}
+
+              {current && <LivePoll current={current} />}
+
+              <div className="flex flex-col gap-4">
+                {recentFirst.length === 0 ? (
+                  <div className="rounded-xl border border-border/60 bg-card flex flex-col items-center justify-center py-20 text-center px-4">
+                    <p className="text-muted-foreground text-sm max-w-sm">
+                      No donations recorded yet.
+                    </p>
+                  </div>
+                ) : (
+                  recentFirst.map((w) => <WeekCard key={w.pollDate} week={w} />)
+                )}
+              </div>
+
+              <p className="text-[11px] text-muted-foreground">
+                Donations sent from{" "}
+                <a
+                  href={`https://basescan.org/address/${data.donationsWallet}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-mono hover:text-foreground transition-colors"
+                >
+                  {data.donationsWallet.slice(0, 6)}…{data.donationsWallet.slice(-4)}
+                </a>
+                . Updated weekly after each donation executes.
+              </p>
+            </TabsContent>
+            <TabsContent value="recovery">
+              <RecoveryTab data={recovery} live={live} />
+            </TabsContent>
+          </Tabs>
         </div>
       </SidebarInset>
     </SidebarProvider>
