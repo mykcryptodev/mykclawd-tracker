@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20T15:20:00Z",
+  "updatedAt": "2026-12-20T15:10:00Z",
   "summary": "The Pawthereum endowment's ~$117K in Mamo is stuck in Moonwell's Base USDC market, which has been 100% utilized with bad debt since the August MAMO exploit. Mamo's automation can only migrate the position all at once, and withdrawals are first-come-first-served against bots. Plan: sell the top of the position into existing KyberSwap bids at ~92¢, post our own asks for the rest, and run a same-block redeem watcher for any repayment — all through an audited contract that can only pay the Safe.",
   "addresses": {
     "safe": "0x10f76316eB9f132a72E62481018F00cfEe326E15",
@@ -102,6 +102,23 @@
         {
           "label": "v3 source",
           "url": "https://github.com/mykclawd/mamo-exit"
+        }
+      ]
+    },
+    {
+      "id": "audit-3",
+      "title": "Audit round 3 (fix review of v3)",
+      "status": "in_progress",
+      "summary": "One Dollar Audit job 1331 on commit 9c5ad77.",
+      "results": [],
+      "links": [
+        {
+          "label": "Audit job 1331",
+          "url": "https://onedollaraudit.com/audit/1331"
+        },
+        {
+          "label": "Payment tx",
+          "url": "https://basescan.org/tx/0x0da44704b755666f87c7236c79cd147325642e4f430b29e6ff05c892c471ac45"
         }
       ]
     },
