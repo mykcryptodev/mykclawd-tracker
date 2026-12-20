@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20T17:05:00Z",
+  "updatedAt": "2026-12-20T17:10:00Z",
   "summary": "The Pawthereum endowment's ~$117K in Mamo is stuck in Moonwell's Base USDC market, which has been 100% utilized with bad debt since the August MAMO exploit. Mamo's automation can only migrate the position all at once, and withdrawals are first-come-first-served against bots. Plan: sell the top of the position into existing KyberSwap bids at ~92¢, post our own asks for the rest, and run a same-block redeem watcher for any repayment — all through an audited contract that can only pay the Safe.",
   "addresses": {
     "safe": "0x10f76316eB9f132a72E62481018F00cfEe326E15",
@@ -316,6 +316,14 @@
       "claimUsd": 1000.0,
       "receivedUsd": 902.34,
       "tx": "0xf6a0c0610378b14a16dc509d59720bf277faa432010358684b39b4cbe7abca94"
+    },
+    {
+      "id": "sell-39",
+      "date": "2026-12-20",
+      "method": "Kyber sell #39 (91.4¢)",
+      "claimUsd": 1990.0,
+      "receivedUsd": 1817.88,
+      "tx": "0x800486cfe99c7aa5547005c78611989b4072383703954fca3ca3cce2fc873b1b"
     }
   ],
   "steps": [
@@ -465,9 +473,9 @@
       "status": "done",
       "summary": "Sold in 38 chunks, each required to clear 88¢ on its own; stopped when even a $500 chunk quoted below 88¢.",
       "results": [
-        "Sold $78,000 of claim → $72,405 USDC to the Safe (avg 92.8¢)",
+        "Sold $79,990 of claim → $74,223 USDC to the Safe (avg 92.8¢) across 39 chunks",
         "Chunk prices ranged 98.5¢ → ~90¢; none below 88¢",
-        "Remaining in MamoExit: ~$39,390 of claim, held for the ask ladder and redeem watcher"
+        "Remaining in MamoExit: ~$37,400 of claim; today's $80K operator cap is used up"
       ],
       "links": []
     },
