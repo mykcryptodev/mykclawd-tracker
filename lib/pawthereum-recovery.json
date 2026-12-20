@@ -1,11 +1,11 @@
 {
-  "updatedAt": "2026-12-20T15:15:00Z",
+  "updatedAt": "2026-12-20T16:10:00Z",
   "summary": "The Pawthereum endowment's ~$117K in Mamo is stuck in Moonwell's Base USDC market, which has been 100% utilized with bad debt since the August MAMO exploit. Mamo's automation can only migrate the position all at once, and withdrawals are first-come-first-served against bots. Plan: sell the top of the position into existing KyberSwap bids at ~92¢, post our own asks for the rest, and run a same-block redeem watcher for any repayment — all through an audited contract that can only pay the Safe.",
   "addresses": {
     "safe": "0x10f76316eB9f132a72E62481018F00cfEe326E15",
     "strategy": "0xa5cf54d5ee226f695bc6ad2931f9520d0f2c1b53",
     "mToken": "0xEdc817A28E8B93B03976FBd4a3dDBc9f7D176c22",
-    "exitContract": null,
+    "exitContract": "0x7d2e77fa88d2a512305069750d15417792cf7686",
     "operator": "0x9CC7fbd5463282bE98295a20bF5D100021700f68"
   },
   "baseline": {
@@ -108,35 +108,44 @@
     {
       "id": "audit-3",
       "title": "Audit round 3 (fix review of v3)",
-      "status": "in_progress",
-      "summary": "One Dollar Audit job 1331 on commit 9c5ad77.",
-      "results": [],
+      "status": "done",
+      "summary": "Fix review of v3 (job 1331): all round-2 fixes verified.",
+      "results": [
+        "0 Critical · 0 High · 0 Medium · 11 Low · 8 Info",
+        "No path for proceeds to reach anyone but the Safe or to settle below the floor"
+      ],
       "links": [
         {
-          "label": "Audit job 1331",
-          "url": "https://onedollaraudit.com/audit/1331"
-        },
-        {
-          "label": "Payment tx",
-          "url": "https://basescan.org/tx/0x0da44704b755666f87c7236c79cd147325642e4f430b29e6ff05c892c471ac45"
+          "label": "Round 3 report (job 1331)",
+          "url": "https://leftclaw.services/result/1331.html"
         }
       ]
     },
     {
       "id": "deploy",
       "title": "Deploy and verify the contract",
-      "status": "pending",
-      "summary": "Deploy with the Safe as owner and an 88¢ floor; verify source.",
+      "status": "done",
+      "summary": "MamoExit v3 deployed on Base and source-verified (Sourcify exact match).",
       "results": [
-        "Operator gas funded: 0.000937 ETH (≈18× expected deploy + sell cost)"
+        "Owner: the Safe · floor 88¢ · operator cap $80K claim/UTC day · cash dust $1",
+        "All 29 fork tests re-run against the deployed contract: pass"
       ],
-      "links": []
+      "links": [
+        {
+          "label": "MamoExit on Basescan",
+          "url": "https://basescan.org/address/0x7d2e77fa88d2a512305069750d15417792cf7686"
+        },
+        {
+          "label": "Deploy tx",
+          "url": "https://basescan.org/tx/0x86cbcc1cecb71f6faa6b3ed24c30cd958dfc65b50e907cd08d369d67a9ca494f"
+        }
+      ]
     },
     {
       "id": "recover",
       "title": "Move the mUSDC into the contract",
-      "status": "pending",
-      "summary": "Safe transaction: recoverERC20(mUSDC, MamoExit, 473254419022784). Needs 2 of 4 Safe signers.",
+      "status": "in_progress",
+      "summary": "Waiting on the Safe: recoverERC20(mUSDC, MamoExit, 473254419022784) on the Mamo strategy, 2 of 4 signers.",
       "results": [],
       "links": []
     },
