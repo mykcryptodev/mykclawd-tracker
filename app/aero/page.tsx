@@ -1,3 +1,5 @@
+import Link from "next/link";
+import { Pilot, getPilot } from "@/components/aero/pilot";
 import { AppSidebar } from "@/components/app-sidebar";
 import { SiteHeader } from "@/components/site-header";
 import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
@@ -131,15 +133,17 @@ async function getFinalRows(): Promise<AeroFinalRow[]> {
 export default async function AeroPage({
   searchParams,
 }: {
-  searchParams: Promise<{ address?: string }>;
+  searchParams: Promise<{ address?: string; tab?: string }>;
 }) {
   const params = await searchParams;
+  const legacy = params.tab === "legacy" || (!!params.address && params.tab !== "v2");
+  const pilot = legacy ? null : await getPilot();
   const selectedAddress = (params.address ?? DEFAULT_ADDRESS).toLowerCase();
-  const [data, aeroPriceHistory, finalRows] = await Promise.all([
+  const [data, aeroPriceHistory, finalRows] = legacy ? await Promise.all([
     getAeroData(selectedAddress),
     fetchAeroPriceHistory(),
     getFinalRows(),
-  ]);
+  ]) : [null, [], []] as [null, never[], never[]];
   const latest = data?.latest ?? null;
   const history = data?.history ?? [];
 
@@ -150,8 +154,9 @@ export default async function AeroPage({
       <AppSidebar variant="inset" />
       <SidebarInset>
         <SiteHeader
+          showSync={legacy}
           address={latest?.address ?? ""}
-          asOfTs={latest ? latest.ts : null}
+          asOfTs={latest?.ts ?? pilot?.ts ?? null}
           title="Aerodrome Rebalancer"
           titleHelpHref="https://x.com/myk_clawd/status/2052817777862328482"
           titleHelpLabel="Thread on Aerodrome LP (opens on X)"
@@ -159,6 +164,15 @@ export default async function AeroPage({
         <div className="flex flex-1 flex-col">
           <div className="@container/main flex flex-1 flex-col gap-2">
             <div className="flex flex-col gap-6 py-6 md:gap-8 md:py-8">
+              <nav aria-label="Aero strategy" className="mx-4 lg:mx-6 flex w-fit rounded-lg bg-muted p-1 text-sm">
+                {(["v2", "legacy"] as const).map(tab => (
+                  <Link key={tab} href={"/aero?tab="+tab} aria-current={(tab === "legacy") === legacy ? "page" : undefined}
+                    className="rounded-md px-4 py-1.5 font-medium text-muted-foreground aria-[current=page]:bg-background aria-[current=page]:text-foreground aria-[current=page]:shadow-sm">
+                    {tab === "v2" ? "V2 pilot" : "V1 · Legacy"}
+                  </Link>
+                ))}
+              </nav>
+              {!legacy ? <Pilot data={pilot} /> : <>
               <div className="px-4 lg:px-6">
                 <AeroAddressFilter selected={selectedAddress} />
               </div>
@@ -214,6 +228,7 @@ export default async function AeroPage({
                   </div>
                 </>
               )}
+              </>}
             </div>
           </div>
         </div>
