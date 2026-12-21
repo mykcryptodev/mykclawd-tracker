@@ -87,6 +87,7 @@ export function RecoveryTab({ data, live }: { data: RecoveryData; live: Recovery
 
       <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
         <Stat label="Recovered" value={usd.format(recovered)} sub={claimSold > 0 ? `${pct(recovered / claimSold)} of claim sold` : "USDC to the Safe"} />
+        <Stat label="Price-impact loss" value={usd.format(claimSold - recovered)} sub="claim sold − USDC received" />
         <Stat label="Still stuck" value={usd.format(remaining)} sub={live.ok ? "live claim" : "estimate"} />
         <Stat label="Starting claim" value={usd.format(data.baseline.claimUsd)} sub={data.baseline.asOf} />
         <Stat label="Plan progress" value={`${done}/${required}`} sub="steps done" />
