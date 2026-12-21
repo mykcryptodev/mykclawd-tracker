@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20T20:40:00Z",
+  "updatedAt": "2026-12-21T00:10:00Z",
   "summary": "The Pawthereum endowment's ~$117K in Mamo is stuck in Moonwell's Base USDC market, which has been 100% utilized with bad debt since the August MAMO exploit. Mamo's automation can only migrate the position all at once, and withdrawals are first-come-first-served against bots. Plan: sell the top of the position into existing KyberSwap bids at ~92¢, post our own asks for the rest, and run a same-block redeem watcher for any repayment — all through an audited contract that can only pay the Safe.",
   "addresses": {
     "safe": "0x10f76316eB9f132a72E62481018F00cfEe326E15",
@@ -324,6 +324,14 @@
       "claimUsd": 1990.0,
       "receivedUsd": 1817.88,
       "tx": "0x800486cfe99c7aa5547005c78611989b4072383703954fca3ca3cce2fc873b1b"
+    },
+    {
+      "id": "ladder-1",
+      "date": "2026-12-21",
+      "method": "Ladder fill, 92¢ rung (93.0¢)",
+      "claimUsd": 1000.0,
+      "receivedUsd": 930.18,
+      "tx": "0x9f6399c49c950d65bf267354ea4ca3342830b2c5e06ed789d37f75d701ac5bad"
     }
   ],
   "steps": [
@@ -481,13 +489,13 @@
     },
     {
       "id": "asks",
-      "title": "Ladder asks for the remaining ~$37.4K",
-      "status": "pending",
-      "summary": "Hold the rest in the contract and list it as a ladder of asks: ⅓ at 98.8¢, ⅓ at 95¢, ⅓ at 92¢. Unfilled asks are just holding: the mUSDC keeps accruing, repayments are still redeemed at par first, and the Safe can withdraw any time. Orders expire weekly and are re-posted automatically.",
+      "title": "Price ladder for the remaining ~$37.4K",
+      "status": "in_progress",
+      "summary": "Kyber's order API only accepts orders it builds (its own fill condition and fee flag), which the audited contract refuses, so resting asks aren't possible. Instead a bot checks Kyber bids every 5 minutes and sells only at ladder prices: ⅓ at ≥98.8¢, ⅓ at ≥95¢, ⅓ at ≥92¢, with the rung price enforced onchain.",
       "results": [
-        "If all rungs fill: ≈$35.6K → total ≈$109.9K of $117.4K (~93.6%)",
-        "Fills need new buyers at those prices; today's ≥88¢ demand was consumed by the chunked sale",
-        "First: a ~$10 test ask after the 00:00 UTC cap reset to confirm Kyber accepts our contract as maker"
+        "Rungs: $12,468 of claim each at 98.8¢ / 95¢ / 92¢",
+        "First fill 00:06 UTC: $1,000 → $930.18 (93.0¢, 92¢ rung)",
+        "If all rungs fill: ≈$35.6K → total ≈$109.9K of $117.4K (~93.6%)"
       ],
       "links": []
     },
