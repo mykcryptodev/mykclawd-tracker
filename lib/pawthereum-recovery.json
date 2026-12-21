@@ -529,13 +529,13 @@
     },
     {
       "id": "asks",
-      "title": "Price ladder for the remaining ~$37.4K",
+      "title": "Price ladder for the remaining claim",
       "status": "in_progress",
-      "summary": "Kyber's order API only accepts orders it builds (its own fill condition and fee flag), which the audited contract refuses, so resting asks aren't possible. Instead a bot checks Kyber bids every 5 minutes and sells only at ladder prices: ⅓ at ≥98.8¢, ⅓ at ≥95¢, ⅓ at ≥92¢, with the rung price enforced onchain.",
+      "summary": "Kyber's order API only accepts orders it builds (its own fill condition and fee flag), which the audited contract refuses, so resting asks aren't possible. Instead a bot checks Kyber bids every 5 minutes and sells only at ladder prices: ⅓ at ≥98.8¢, ⅓ at ≥95¢, ⅓ at ≥90¢ listed (89.73¢ net after Kyber's 0.3% fee), with the rung price enforced onchain.",
       "results": [
-        "Rungs: $12,468 of claim each at 98.8¢ / 95¢ / 92¢",
-        "First fill 00:06 UTC: $1,000 → $930.18 (93.0¢, 92¢ rung)",
-        "If all rungs fill: ≈$35.6K → total ≈$109.9K of $117.4K (~93.6%)"
+        "Rungs: $12,468 of claim each at 98.8¢ / 95¢ / 90¢ listed (89.73¢ net)",
+        "Bottom rung: $6,000 of $12,468 sold so far (it started at 92¢)",
+        "If the remaining ~$31,405 fills: ≈$29,967 more → total ≈$109,621 of $117.4K (~93.4%)"
       ],
       "links": []
     },
