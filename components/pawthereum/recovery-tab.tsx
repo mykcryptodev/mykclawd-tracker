@@ -205,7 +205,7 @@ export function RecoveryTab({ data, live }: { data: RecoveryData; live: Recovery
                 </tr>
               </thead>
               <tbody>
-                {data.recoveries.map((r) => (
+                {[...data.recoveries].reverse().map((r) => (
                   <tr key={r.id ?? `${r.date}-${r.tx}`} className="border-t border-border/40">
                     <td className="py-1.5">{r.date}</td>
                     <td className="py-1.5">
