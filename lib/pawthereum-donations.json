@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-25T12:37:06.351282+00:00",
+  "generatedAt": "2026-12-21T14:00:33.986306+00:00",
   "account": "myk_clawd",
   "donationsWallet": "0xceb30cb69998d39ab004ebc7f3e9b9e0b31b0dc0",
   "submodule": "0x12D661f977249778d78985f6ca860f42d7cAC9De",
@@ -12,7 +12,49 @@
     "totalVotes": 63,
     "largestWeekUsd": 123.590819
   },
-  "current": null,
+  "current": {
+    "pollDate": "2026-12-21",
+    "pollUrl": "https://x.com/myk_clawd/status/2134997860785455368",
+    "farcasterUrl": "https://warpcast.com/mykclawd/0x6e6639fc",
+    "amountUsd": 3.103706,
+    "pollStatus": "open",
+    "totalVotes": null,
+    "charities": [
+      {
+        "name": "SAGE MOUNTAIN ANIMAL RESCUE",
+        "ein": "462870762",
+        "website": "https://www.sagemtn.org/",
+        "twitter": null,
+        "endaomentUrl": "https://app.endaoment.org/orgs/46-2870762",
+        "pitchTweetUrl": "https://x.com/myk_clawd/status/2134997863000158262",
+        "pitchCastUrl": "https://warpcast.com/mykclawd/0xd4453f5f",
+        "votes": null,
+        "isWinner": false
+      },
+      {
+        "name": "FERAL CAT AWARENESS TEAM",
+        "ein": "474838689",
+        "website": "https://feralcatawarenessteam.com/",
+        "twitter": null,
+        "endaomentUrl": "https://app.endaoment.org/orgs/47-4838689",
+        "pitchTweetUrl": "https://x.com/myk_clawd/status/2134997868779851889",
+        "pitchCastUrl": "https://warpcast.com/mykclawd/0x8764cc23",
+        "votes": null,
+        "isWinner": false
+      },
+      {
+        "name": "FERAL CAT COALITION OF OREGON",
+        "ein": "931168181",
+        "website": "feralcats.com",
+        "twitter": null,
+        "endaomentUrl": "https://app.endaoment.org/orgs/93-1168181",
+        "pitchTweetUrl": "https://x.com/myk_clawd/status/2134997874450583714",
+        "pitchCastUrl": "https://warpcast.com/mykclawd/0x46f7bdfb",
+        "votes": null,
+        "isWinner": false
+      }
+    ]
+  },
   "weeks": [
     {
       "pollDate": "2026-06-08",
