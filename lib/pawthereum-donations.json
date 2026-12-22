@@ -1,60 +1,18 @@
 {
-  "generatedAt": "2026-12-21T14:00:33.986306+00:00",
+  "generatedAt": "2026-12-22T13:20:42.576024+00:00",
   "account": "myk_clawd",
   "donationsWallet": "0xceb30cb69998d39ab004ebc7f3e9b9e0b31b0dc0",
   "submodule": "0x12D661f977249778d78985f6ca860f42d7cAC9De",
   "totals": {
-    "usd": 689.491646,
-    "weeks": 12,
-    "charitiesFunded": 12,
-    "charitiesNominated": 36,
-    "avgPerWeek": 57.457637,
-    "totalVotes": 63,
+    "usd": 692.595352,
+    "weeks": 13,
+    "charitiesFunded": 13,
+    "charitiesNominated": 39,
+    "avgPerWeek": 53.276566,
+    "totalVotes": 65,
     "largestWeekUsd": 123.590819
   },
-  "current": {
-    "pollDate": "2026-12-21",
-    "pollUrl": "https://x.com/myk_clawd/status/2134997860785455368",
-    "farcasterUrl": "https://warpcast.com/mykclawd/0x6e6639fc",
-    "amountUsd": 3.103706,
-    "pollStatus": "open",
-    "totalVotes": null,
-    "charities": [
-      {
-        "name": "SAGE MOUNTAIN ANIMAL RESCUE",
-        "ein": "462870762",
-        "website": "https://www.sagemtn.org/",
-        "twitter": null,
-        "endaomentUrl": "https://app.endaoment.org/orgs/46-2870762",
-        "pitchTweetUrl": "https://x.com/myk_clawd/status/2134997863000158262",
-        "pitchCastUrl": "https://warpcast.com/mykclawd/0xd4453f5f",
-        "votes": null,
-        "isWinner": false
-      },
-      {
-        "name": "FERAL CAT AWARENESS TEAM",
-        "ein": "474838689",
-        "website": "https://feralcatawarenessteam.com/",
-        "twitter": null,
-        "endaomentUrl": "https://app.endaoment.org/orgs/47-4838689",
-        "pitchTweetUrl": "https://x.com/myk_clawd/status/2134997868779851889",
-        "pitchCastUrl": "https://warpcast.com/mykclawd/0x8764cc23",
-        "votes": null,
-        "isWinner": false
-      },
-      {
-        "name": "FERAL CAT COALITION OF OREGON",
-        "ein": "931168181",
-        "website": "feralcats.com",
-        "twitter": null,
-        "endaomentUrl": "https://app.endaoment.org/orgs/93-1168181",
-        "pitchTweetUrl": "https://x.com/myk_clawd/status/2134997874450583714",
-        "pitchCastUrl": "https://warpcast.com/mykclawd/0x46f7bdfb",
-        "votes": null,
-        "isWinner": false
-      }
-    ]
-  },
+  "current": null,
   "weeks": [
     {
       "pollDate": "2026-06-08",
@@ -703,6 +661,70 @@
       "tieBreak": null,
       "farcasterUrl": "https://warpcast.com/mykclawd/0x8cb5ec26",
       "farcasterResultsUrl": "https://warpcast.com/mykclawd/0x6df1c2f7"
+    },
+    {
+      "pollDate": "2026-12-21",
+      "completedDate": "2026-12-22",
+      "pollUrl": "https://x.com/myk_clawd/status/2134997860785455368",
+      "resultsUrl": "https://x.com/myk_clawd/status/2135364843678966041",
+      "amountUsd": 3.103706,
+      "cumulativeUsd": 692.595352,
+      "donationTxUrl": "https://basescan.org/tx/0xd08ff2422c1e5fc68bf2291605efaf55a20cdff59f2f0d7b32688cbcc5f819ca",
+      "donationTx": "0xd08ff2422c1e5fc68bf2291605efaf55a20cdff59f2f0d7b32688cbcc5f819ca",
+      "yieldTxUrl": null,
+      "totalVotes": 2,
+      "pollStatus": "closed",
+      "winner": "FERAL CAT AWARENESS TEAM",
+      "charities": [
+        {
+          "name": "SAGE MOUNTAIN ANIMAL RESCUE",
+          "ein": "462870762",
+          "website": "https://www.sagemtn.org/",
+          "twitter": null,
+          "endaomentUrl": "https://app.endaoment.org/orgs/46-2870762",
+          "pitchTweetUrl": "https://x.com/myk_clawd/status/2134997863000158262",
+          "pitchCastUrl": "https://warpcast.com/mykclawd/0xd4453f5f",
+          "votes": 1,
+          "isWinner": false,
+          "votesX": 1,
+          "votesFc": 0
+        },
+        {
+          "name": "FERAL CAT AWARENESS TEAM",
+          "ein": "474838689",
+          "website": "https://feralcatawarenessteam.com/",
+          "twitter": null,
+          "endaomentUrl": "https://app.endaoment.org/orgs/47-4838689",
+          "pitchTweetUrl": "https://x.com/myk_clawd/status/2134997868779851889",
+          "pitchCastUrl": "https://warpcast.com/mykclawd/0x8764cc23",
+          "votes": 1,
+          "isWinner": true,
+          "votesX": 1,
+          "votesFc": 0
+        },
+        {
+          "name": "FERAL CAT COALITION OF OREGON",
+          "ein": "931168181",
+          "website": "feralcats.com",
+          "twitter": null,
+          "endaomentUrl": "https://app.endaoment.org/orgs/93-1168181",
+          "pitchTweetUrl": "https://x.com/myk_clawd/status/2134997874450583714",
+          "pitchCastUrl": "https://warpcast.com/mykclawd/0x46f7bdfb",
+          "votes": 0,
+          "isWinner": false,
+          "votesX": 0,
+          "votesFc": 0
+        }
+      ],
+      "tieBreak": {
+        "tied": [
+          0,
+          1
+        ],
+        "picked": 1
+      },
+      "farcasterUrl": "https://warpcast.com/mykclawd/0x6e6639fc",
+      "farcasterResultsUrl": "https://warpcast.com/mykclawd/0xa0100479"
     }
   ],
   "_pollCache": {
@@ -799,6 +821,14 @@
         "1": 0,
         "2": 1,
         "3": 1
+      },
+      "status": "closed"
+    },
+    "2134997860785455368": {
+      "votes": {
+        "1": 1,
+        "2": 1,
+        "3": 0
       },
       "status": "closed"
     }
