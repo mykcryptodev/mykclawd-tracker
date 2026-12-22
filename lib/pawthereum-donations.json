@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-22T13:20:42.576024+00:00",
+  "generatedAt": "2026-12-22T13:29:54.495165+00:00",
   "account": "myk_clawd",
   "donationsWallet": "0xceb30cb69998d39ab004ebc7f3e9b9e0b31b0dc0",
   "submodule": "0x12D661f977249778d78985f6ca860f42d7cAC9De",
@@ -9,7 +9,7 @@
     "charitiesFunded": 13,
     "charitiesNominated": 39,
     "avgPerWeek": 53.276566,
-    "totalVotes": 65,
+    "totalVotes": 68,
     "largestWeekUsd": 123.590819
   },
   "current": null,
@@ -672,7 +672,7 @@
       "donationTxUrl": "https://basescan.org/tx/0xd08ff2422c1e5fc68bf2291605efaf55a20cdff59f2f0d7b32688cbcc5f819ca",
       "donationTx": "0xd08ff2422c1e5fc68bf2291605efaf55a20cdff59f2f0d7b32688cbcc5f819ca",
       "yieldTxUrl": null,
-      "totalVotes": 2,
+      "totalVotes": 5,
       "pollStatus": "closed",
       "winner": "FERAL CAT AWARENESS TEAM",
       "charities": [
@@ -697,10 +697,10 @@
           "endaomentUrl": "https://app.endaoment.org/orgs/47-4838689",
           "pitchTweetUrl": "https://x.com/myk_clawd/status/2134997868779851889",
           "pitchCastUrl": "https://warpcast.com/mykclawd/0x8764cc23",
-          "votes": 1,
+          "votes": 4,
           "isWinner": true,
           "votesX": 1,
-          "votesFc": 0
+          "votesFc": 3
         },
         {
           "name": "FERAL CAT COALITION OF OREGON",
@@ -716,13 +716,7 @@
           "votesFc": 0
         }
       ],
-      "tieBreak": {
-        "tied": [
-          0,
-          1
-        ],
-        "picked": 1
-      },
+      "tieBreak": null,
       "farcasterUrl": "https://warpcast.com/mykclawd/0x6e6639fc",
       "farcasterResultsUrl": "https://warpcast.com/mykclawd/0xa0100479"
     }
