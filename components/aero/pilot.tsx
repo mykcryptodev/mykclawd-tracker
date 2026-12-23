@@ -62,7 +62,7 @@ export function Pilot({data:s}:{data:Snapshot|null}) {
         <small className="text-muted-foreground">1% cumulative TWAP budget, not portfolio drawdown.</small>
       </div>
       <div className={box}><h3 className="mb-3 font-semibold">Where the capital is</h3>
-      {[["In the LP",usd(s.lp)],["Idle from rebalances",usd(s.idle)],["LP + idle vs holding",usd(s.lp+s.idle-s.hold)],["Claimed / pending AERO",s.claimed.toFixed(2)+" / "+s.pending.toFixed(2)]].map(([k,v])=><div key={k} className="flex justify-between gap-2 py-1 text-sm"><span>{k}</span><b>{v}</b></div>)}
+      {[["In the LP",usd(s.lp)],["Idle from rebalances",usd(s.idle)],["AERO rewards",usd(s.rewards)],["Claimed / pending AERO",s.claimed.toFixed(2)+" / "+s.pending.toFixed(2)]].map(([k,v])=><div key={k} className="flex justify-between gap-2 py-1 text-sm"><span>{k}</span><b>{v}</b></div>)}
       <small className="text-muted-foreground">Idle: {Math.max(0,s.iw).toFixed(6)} WETH + {Math.max(0,s.ib).toFixed(8)} cbBTC</small></div>
     </div>
     {history.length>1 ? <AeroDeltaChart history={history}/> : <p className="text-sm">Performance chart starts with the second snapshot.</p>}
