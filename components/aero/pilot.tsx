@@ -24,6 +24,8 @@ export function Pilot({data:s}:{data:Snapshot|null}) {
   const history = s.history.map(([ts,stratUsd,hodlUsd])=>({ts,stratUsd,hodlUsd,deltaUsd:stratUsd-hodlUsd,aero:0,synthetic:false}));
   const events:Event[] = s.events ?? s.moves.map(m=>({...m,note:null,width:null}));
   const days = s.test ? (s.ts-s.test.start)/86400 : 0;
+  // Reward rate only: AERO earned in the current test, annualized on the value in the LP. Hidden until 6 hours of data.
+  const apr = s.test && days>=0.25 && s.lp>0 ? 100*s.test.aero*s.pa/s.lp*365/days : null;
   return <section className="grid min-w-0 gap-5 px-4 lg:px-6 tabular-nums">
     <div className="flex flex-wrap justify-between gap-3">
       <div><h2 className="text-xl font-semibold">yield.myk.eth · WETH / cbBTC</h2>
@@ -54,6 +56,11 @@ export function Pilot({data:s}:{data:Snapshot|null}) {
     <div className="grid gap-4 lg:grid-cols-2">
       <div className={box}>
         <h3 className="font-semibold">NFT #{s.nft} · {s.staked?"Staked":"Not staked"} · {inside?"In range":"Out of range"}{s.paused?" · Paused":""}</h3>
+        {apr!==null && s.test && <div className="mt-3">
+          <p className="text-sm text-muted-foreground">AERO rewards APR</p>
+          <div className="text-3xl font-semibold">{apr.toFixed(1)}%</div>
+          <small className="text-muted-foreground">Average since <LocalDateTime ts={s.test.start}/>, at today&apos;s AERO price. Rewards only: doesn&apos;t include gains or losses vs holding.</small>
+        </div>}
         <p className="mt-3 text-sm">Tick {s.tick} · {s.hi-s.lo} ticks wide</p>
         <div className="relative my-3 h-3 rounded bg-emerald-500/25"><div className="absolute -top-1 h-5 w-1 rounded bg-foreground" style={{left:Math.max(0,Math.min(100,100*(s.tick-s.lo)/(s.hi-s.lo)))+"%"}}/></div>
         <div className="flex justify-between text-xs"><span>{s.lo}</span><span>{s.hi}</span></div>
