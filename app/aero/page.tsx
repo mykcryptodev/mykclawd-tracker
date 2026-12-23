@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Pilot, getPilot } from "@/components/aero/pilot";
+import { WidthScoreboard, getWidthBoard } from "@/components/aero/width-scoreboard";
 import { AppSidebar } from "@/components/app-sidebar";
 import { SiteHeader } from "@/components/site-header";
 import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
@@ -137,7 +138,7 @@ export default async function AeroPage({
 }) {
   const params = await searchParams;
   const legacy = params.tab === "legacy" || (!!params.address && params.tab !== "v2");
-  const pilot = legacy ? null : await getPilot();
+  const [pilot, widthBoard] = legacy ? [null, null] : await Promise.all([getPilot(), getWidthBoard()]);
   const selectedAddress = (params.address ?? DEFAULT_ADDRESS).toLowerCase();
   const [data, aeroPriceHistory, finalRows] = legacy ? await Promise.all([
     getAeroData(selectedAddress),
@@ -172,7 +173,7 @@ export default async function AeroPage({
                   </Link>
                 ))}
               </nav>
-              {!legacy ? <Pilot data={pilot} /> : <>
+              {!legacy ? <><Pilot data={pilot} /><WidthScoreboard data={widthBoard} /></> : <>
               <div className="px-4 lg:px-6">
                 <AeroAddressFilter selected={selectedAddress} />
               </div>
