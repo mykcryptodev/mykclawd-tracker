@@ -169,7 +169,7 @@ export default async function AeroPage({
                 {(["v2", "legacy"] as const).map(tab => (
                   <Link key={tab} href={"/aero?tab="+tab} aria-current={(tab === "legacy") === legacy ? "page" : undefined}
                     className="rounded-md px-4 py-1.5 font-medium text-muted-foreground aria-[current=page]:bg-background aria-[current=page]:text-foreground aria-[current=page]:shadow-sm">
-                    {tab === "v2" ? "V2 pilot" : "V1 · Legacy"}
+                    {tab === "v2" ? "V2" : "V1 · Legacy"}
                   </Link>
                 ))}
               </nav>
