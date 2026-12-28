@@ -48,6 +48,8 @@ export async function getRecoveryLive(addrs: {
   strategy: string;
   mToken: string;
   exitContract: string | null;
+  /** Other addresses holding mUSDC for sale, e.g. the Safe while a listing is open. */
+  listingHolders?: string[];
 }): Promise<RecoveryLive> {
   const mToken = addrs.mToken as Address;
   const empty: RecoveryLive = {
@@ -63,7 +65,7 @@ export async function getRecoveryLive(addrs: {
   };
 
   try {
-    const [rate, cash, borrows, reserves, stratBal, exitBal] = await Promise.all([
+    const [rate, cash, borrows, reserves, stratBal, exitBal, ...listed] = await Promise.all([
       publicClient.readContract({ address: mToken, abi: MTOKEN_ABI, functionName: "exchangeRateStored" }),
       publicClient.readContract({ address: mToken, abi: MTOKEN_ABI, functionName: "getCash" }),
       publicClient.readContract({ address: mToken, abi: MTOKEN_ABI, functionName: "totalBorrows" }),
@@ -82,10 +84,14 @@ export async function getRecoveryLive(addrs: {
             args: [addrs.exitContract as Address],
           })
         : Promise.resolve(null),
+      ...(addrs.listingHolders ?? []).map((holder) =>
+        publicClient.readContract({ address: mToken, abi: MTOKEN_ABI, functionName: "balanceOf", args: [holder as Address] })
+      ),
     ]);
+    const listedBal = listed.reduce((sum, bal) => sum + bal, 0n);
 
     const toClaim = (m: bigint) => Number((m * rate) / 10n ** 18n) / 1e6;
-    const totalM = stratBal + (exitBal ?? 0n);
+    const totalM = stratBal + (exitBal ?? 0n) + listedBal;
     const supplied = cash + borrows - reserves;
 
     // Live Kyber bid curve: what selling slices of the remaining position would pay right now.
@@ -105,7 +111,7 @@ export async function getRecoveryLive(addrs: {
       ok: true,
       fetchedAt: new Date().toISOString(),
       strategyClaimUsd: toClaim(stratBal),
-      exitClaimUsd: exitBal != null ? toClaim(exitBal) : null,
+      exitClaimUsd: exitBal != null ? toClaim(exitBal + listedBal) : null,
       marketCashUsd: Number(cash) / 1e6,
       marketBorrowsUsd: Number(borrows) / 1e6,
       utilization: supplied > 0n ? Number(borrows) / Number(supplied) : null,

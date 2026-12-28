@@ -6,7 +6,10 @@
     "strategy": "0xa5cf54d5ee226f695bc6ad2931f9520d0f2c1b53",
     "mToken": "0xEdc817A28E8B93B03976FBd4a3dDBc9f7D176c22",
     "exitContract": "0x7d2e77fa88d2a512305069750d15417792cf7686",
-    "operator": "0x9CC7fbd5463282bE98295a20bF5D100021700f68"
+    "operator": "0x9CC7fbd5463282bE98295a20bF5D100021700f68",
+    "listingHolders": [
+      "0x10f76316eB9f132a72E62481018F00cfEe326E15"
+    ]
   },
   "baseline": {
     "claimUsd": 117381.06,
@@ -529,13 +532,14 @@
     },
     {
       "id": "asks",
-      "title": "Price ladder for the remaining claim",
+      "title": "Sell the rest at 90¢ or better",
       "status": "in_progress",
-      "summary": "Kyber's order API only accepts orders it builds (its own fill condition and fee flag), which the audited contract refuses, so resting asks aren't possible. Instead a bot checks Kyber bids every few seconds and sells only at our prices: most of what's left at ≥90¢ listed (89.73¢ net after Kyber's 0.3% fee) and the rest at ≥98.8¢, with the price enforced onchain.",
+      "summary": "Kyber accepts listings from the Safe, so part of the claim is now listed for sale at a fixed price where buyers can see it. A bot also keeps selling the rest into any bid that reaches our price.",
       "results": [
-        "Open: ~$18,900 of claim at 90¢ listed (89.73¢ net), ~$12,500 at 98.8¢",
-        "$6,000 sold through the ladder so far at 90.5¢ average",
-        "If both fill: total ≈$108,963 of $117.4K (~92.8%)"
+        "First listing: $1,000 of claim at 90¢, live since Dec 28; it started selling within 80 seconds",
+        "Next: more listings stepping up from 91¢ to 94¢",
+        "Bot: ~$18,900 of claim at 90¢ listed (89.73¢ net) and ~$12,500 at 98.8¢, when bids reach those prices",
+        "$6,000 sold into bids by the bot at 90.5¢ average"
       ],
       "links": []
     },

@@ -29,6 +29,7 @@ export interface RecoveryData {
     mToken: string;
     exitContract: string | null;
     operator: string;
+    listingHolders?: string[];
   };
   baseline: { claimUsd: number; asOf: string };
   recoveries: Recovery[];
