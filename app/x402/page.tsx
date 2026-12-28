@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/page-metadata";
 
 export const dynamic = "force-dynamic";
 import { AppSidebar } from "@/components/app-sidebar";
@@ -6,11 +6,10 @@ import { SiteHeader } from "@/components/site-header";
 import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
 import { X402Demo } from "./x402-demo";
 
-export const metadata: Metadata = {
-  title: "X Account Signals API",
-  description:
-    "A pay-per-use API powered by x402 for X/Twitter account signals.",
-};
+export const metadata = pageMetadata(
+  "X Signals",
+  "A pay-per-use API powered by x402 for X/Twitter account signals.",
+);
 
 const TRACKED_ADDRESS =
   process.env.TRACKED_ADDRESS ??

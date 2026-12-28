@@ -22,11 +22,15 @@ const segment = localFont({
   display: "swap",
 });
 
+// Never fall back to VERCEL_URL in production: that deployment URL sits behind Vercel
+// login, so crawlers can't load social images from it.
 const siteUrl =
   process.env.NEXT_PUBLIC_SITE_URL ??
-  (process.env.VERCEL_URL
-    ? `https://${process.env.VERCEL_URL}`
-    : "http://localhost:3000");
+  (process.env.VERCEL_ENV === "production"
+    ? "https://mykclawd.xyz"
+    : process.env.VERCEL_URL
+      ? `https://${process.env.VERCEL_URL}`
+      : "http://localhost:3000");
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -42,18 +46,11 @@ export const metadata: Metadata = {
     type: "website",
     siteName: "myk clawd",
     locale: "en_US",
-    images: [
-      {
-        url: "/images/og.jpg",
-        alt: "myk clawd",
-      },
-    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "myk clawd",
     description: "trading. building. claws",
-    images: ["/images/og.jpg"],
   },
   robots: {
     index: true,

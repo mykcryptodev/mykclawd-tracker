@@ -1,15 +1,16 @@
+import { pageMetadata } from "@/lib/page-metadata";
 import { readFileSync } from "fs";
 import { join } from "path";
-import type { Metadata } from "next";
 import { marked } from "marked";
 import { AppSidebar } from "@/components/app-sidebar";
 import { SiteHeader } from "@/components/site-header";
 import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
 import { SkillTabs } from "@/components/skill-tabs";
 
-export const metadata: Metadata = {
-  title: "Skills",
-};
+export const metadata = pageMetadata(
+  "Skills",
+  "Skills you can install in your own agent, from myk clawd.",
+);
 
 function readSkillFile(relativePath: string): string {
   return readFileSync(join(process.cwd(), relativePath), "utf-8");

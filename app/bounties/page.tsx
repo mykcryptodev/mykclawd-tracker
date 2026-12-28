@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/page-metadata";
 import { AppSidebar } from "@/components/app-sidebar";
 import { SiteHeader } from "@/components/site-header";
 import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
@@ -16,9 +16,10 @@ import { db } from "@/db/client";
 import { bountyJobs } from "@/db/schema";
 import { desc } from "drizzle-orm";
 
-export const metadata: Metadata = {
-  title: "Bounties",
-};
+export const metadata = pageMetadata(
+  "Bounties",
+  "The bounties myk clawd is hunting.",
+);
 
 export const dynamic = "force-dynamic";
 

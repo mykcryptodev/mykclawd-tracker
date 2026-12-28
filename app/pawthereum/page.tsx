@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/page-metadata";
 import { AppSidebar } from "@/components/app-sidebar";
 import { SiteHeader } from "@/components/site-header";
 import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
@@ -16,11 +16,10 @@ import recoveryData from "@/lib/pawthereum-recovery.json";
 // Recovery tab reads live onchain + Kyber data; rebuild at most every 5 minutes.
 export const revalidate = 300;
 
-export const metadata: Metadata = {
-  title: "Pawthereum Donations",
-  description:
-    "Weekly Pawthereum endowment yield, voted on by the community and donated onchain via Endaoment.",
-};
+export const metadata = pageMetadata(
+  "Pawthereum Donations",
+  "Weekly Pawthereum endowment yield, voted on by the community and donated onchain via Endaoment.",
+);
 
 // ── types ────────────────────────────────────────────────────────────────────
 

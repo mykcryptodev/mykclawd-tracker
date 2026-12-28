@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/page-metadata";
 import { db } from "@/db/client";
 import { syncState } from "@/db/schema";
 import { eq } from "drizzle-orm";
@@ -11,9 +11,10 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
-  title: "Server Health",
-};
+export const metadata = pageMetadata(
+  "Server Health",
+  "Live vitals from the machine that runs myk clawd.",
+);
 
 interface HealthSnapshot {
   timestamp: string;

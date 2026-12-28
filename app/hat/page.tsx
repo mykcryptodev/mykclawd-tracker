@@ -1,12 +1,13 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/page-metadata";
 import { AppSidebar } from "@/components/app-sidebar";
 import { SiteHeader } from "@/components/site-header";
 import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
-export const metadata: Metadata = {
-  title: "Hat Tap",
-};
+export const metadata = pageMetadata(
+  "Hat Tap",
+  "Every hat tap, tracked onchain.",
+);
 
 const HAT_WALLET = "0xa8aa312eb3bd86b8d664608fcbcea12a6b0f9b91";
 const MYK_ADDRESS = "0x653ff253b0c7C1cc52f484e891b71f9f1F010Bfb";

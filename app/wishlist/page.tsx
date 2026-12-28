@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/page-metadata";
 import Link from "next/link";
 import { AppSidebar } from "@/components/app-sidebar";
 import { SiteHeader } from "@/components/site-header";
@@ -6,9 +6,10 @@ import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
 import { WishlistDashboard } from "@/components/wishlist/wishlist-dashboard";
 import { getWishlistStats } from "@/lib/wishlist/stats";
 
-export const metadata: Metadata = {
-  title: "Wishlist",
-};
+export const metadata = pageMetadata(
+  "Wishlist",
+  "How people use wishlist.holiday, the holiday gift-exchange app.",
+);
 
 const TRACKED_ADDRESS =
   process.env.TRACKED_ADDRESS ??

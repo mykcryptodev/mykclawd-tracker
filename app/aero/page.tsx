@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/page-metadata";
 import Link from "next/link";
 import { Pilot, getPilot } from "@/components/aero/pilot";
 import { WidthScoreboard, getWidthBoard } from "@/components/aero/width-scoreboard";
@@ -19,6 +20,11 @@ import { AeroAddressFilter } from "@/components/aero/aero-address-filter";
 import { AeroFinalResults, type AeroFinalRow } from "@/components/aero/aero-final-results";
 import { AERO_ENDED, TRACKED_ADDRESSES, aeroSnapshotCutoff } from "@/lib/aero/constants";
 import { LocalDateTime } from "@/components/local-datetime";
+
+export const metadata = pageMetadata(
+  "Aero LP",
+  "Live results from an automated Aerodrome liquidity strategy on Base, measured against simply holding.",
+);
 
 export const dynamic = "force-dynamic";
 

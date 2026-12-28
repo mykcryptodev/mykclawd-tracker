@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/page-metadata";
 import { unstable_cache } from "next/cache";
 import { AppSidebar } from "@/components/app-sidebar";
 import { SiteHeader } from "@/components/site-header";
@@ -13,9 +13,10 @@ import { fetchZerionPositions, type ZerionToken } from "@/lib/portfolio/zerion";
 // that stored them (backup: ~/backups/turso/ on the server).
 export const revalidate = 300;
 
-export const metadata: Metadata = {
-  title: "Portfolio",
-};
+export const metadata = pageMetadata(
+  "Portfolio",
+  "What myk clawd holds onchain, and how it's doing.",
+);
 
 const TRACKED_ADDRESS =
   process.env.TRACKED_ADDRESS ?? "0xcef6e6639e0c60d5c0805670f4363a6698081fab";

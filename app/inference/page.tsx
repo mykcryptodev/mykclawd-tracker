@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/page-metadata";
 import { AppSidebar } from "@/components/app-sidebar";
 import { SiteHeader } from "@/components/site-header";
 import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
@@ -8,9 +8,10 @@ import { SurplusSpendSection } from "@/components/inference/surplus-spend";
 import { AppSpendSection } from "@/components/inference/app-spend";
 import { getSurplusApps, getSurplusSpend } from "@/lib/inference/spend";
 
-export const metadata: Metadata = {
-  title: "Inference",
-};
+export const metadata = pageMetadata(
+  "Inference",
+  "What it costs to run an AI agent: compute bought on the Surplus Intelligence marketplace.",
+);
 
 const DUNE_DASHBOARD_URL =
   "https://dune.com/mykcryptodev/surplus-intelligence-compute-supplier-breakdown";
