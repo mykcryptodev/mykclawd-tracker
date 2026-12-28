@@ -1,0 +1,150 @@
+{
+  "orderHash": "0x981714585e6591378f9e82b3fd118a741ff2d9ac781395522d8b716554857dfa",
+  "safeMessageHash": "0x5ca58fcbbc88bd3f7a14239596b5d3a44974dbdb081755e7fec1e7a869929a48",
+  "owners": [
+    "0xe82338C94223b3DC15F26e4E289DE19aa56156dF",
+    "0xBBed00dCc38fB66778267F81050b1AA544B1f2f3",
+    "0x5ceAc6B3d26E0957C8A809E31d596C16e5780d96",
+    "0x06b0A2C6beeA3fd215D47324DD49E1ee3a4a9F25"
+  ],
+  "safeTyped": {
+    "types": {
+      "EIP712Domain": [
+        {
+          "name": "chainId",
+          "type": "uint256"
+        },
+        {
+          "name": "verifyingContract",
+          "type": "address"
+        }
+      ],
+      "SafeMessage": [
+        {
+          "name": "message",
+          "type": "bytes"
+        }
+      ]
+    },
+    "primaryType": "SafeMessage",
+    "domain": {
+      "chainId": 8453,
+      "verifyingContract": "0x10f76316eB9f132a72E62481018F00cfEe326E15"
+    },
+    "message": {
+      "message": "0x981714585e6591378f9e82b3fd118a741ff2d9ac781395522d8b716554857dfa"
+    }
+  },
+  "order": {
+    "domain": {
+      "chainId": 8453,
+      "name": "Kyber DSLO Protocol",
+      "verifyingContract": "0xcab2FA2eeab7065B45CBcF6E3936dDE2506b4f6C",
+      "version": "1"
+    },
+    "types": {
+      "EIP712Domain": [
+        {
+          "name": "name",
+          "type": "string"
+        },
+        {
+          "name": "version",
+          "type": "string"
+        },
+        {
+          "name": "chainId",
+          "type": "uint256"
+        },
+        {
+          "name": "verifyingContract",
+          "type": "address"
+        }
+      ],
+      "Order": [
+        {
+          "name": "salt",
+          "type": "uint256"
+        },
+        {
+          "name": "makerAsset",
+          "type": "address"
+        },
+        {
+          "name": "takerAsset",
+          "type": "address"
+        },
+        {
+          "name": "maker",
+          "type": "address"
+        },
+        {
+          "name": "receiver",
+          "type": "address"
+        },
+        {
+          "name": "allowedSender",
+          "type": "address"
+        },
+        {
+          "name": "makingAmount",
+          "type": "uint256"
+        },
+        {
+          "name": "takingAmount",
+          "type": "uint256"
+        },
+        {
+          "name": "feeConfig",
+          "type": "uint256"
+        },
+        {
+          "name": "makerAssetData",
+          "type": "bytes"
+        },
+        {
+          "name": "takerAssetData",
+          "type": "bytes"
+        },
+        {
+          "name": "getMakerAmount",
+          "type": "bytes"
+        },
+        {
+          "name": "getTakerAmount",
+          "type": "bytes"
+        },
+        {
+          "name": "predicate",
+          "type": "bytes"
+        },
+        {
+          "name": "interaction",
+          "type": "bytes"
+        }
+      ]
+    },
+    "primaryType": "Order",
+    "message": {
+      "allowedSender": "0x0000000000000000000000000000000000000000",
+      "feeConfig": "6277102173934605404912680963031496712787962749310709508354",
+      "getMakerAmount": "0xf4a215c3000000000000000000000000000000000000000000000000000003a76aab82c60000000000000000000000000000000000000000000000000000000035a66a85",
+      "getTakerAmount": "0x296637bf000000000000000000000000000000000000000000000000000003a76aab82c60000000000000000000000000000000000000000000000000000000035a66a85",
+      "interaction": "0x",
+      "maker": "0x10f76316eb9f132a72e62481018f00cfee326e15",
+      "makerAsset": "0xedc817a28e8b93b03976fbd4a3ddbc9f7d176c22",
+      "makerAssetData": "0x",
+      "makingAmount": "4017584046790",
+      "predicate": "0x961d5b1e000000000000000000000000000000000000000000000000000000000000004000000000000000000000000000000000000000000000000000000000000000a00000000000000000000000000000000000000000000000000000000000000002000000000000000000000000cab2fa2eeab7065b45cbcf6e3936dde2506b4f6c000000000000000000000000cab2fa2eeab7065b45cbcf6e3936dde2506b4f6c0000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000004000000000000000000000000000000000000000000000000000000000000000c00000000000000000000000000000000000000000000000000000000000000044cf6fc6e300000000000000000000000010f76316eb9f132a72e62481018f00cfee326e15000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002463592c2b000000000000000000000000000000000000000000000000000000006b3be13900000000000000000000000000000000000000000000000000000000",
+      "receiver": "0x10f76316eb9f132a72e62481018f00cfee326e15",
+      "salt": "87866435770619470191110404497919164545",
+      "takerAsset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "takerAssetData": "0x",
+      "takingAmount": "900098693"
+    }
+  },
+  "safe": "0x10f76316eB9f132a72E62481018F00cfEe326E15",
+  "claimUsd": 1000.1096587322212,
+  "usdc": 900.098693,
+  "expiresAt": 1799086393
+}
