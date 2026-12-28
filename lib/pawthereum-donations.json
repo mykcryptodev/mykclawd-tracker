@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-22T14:31:22.599124+00:00",
+  "generatedAt": "2026-12-28T13:20:08.925877+00:00",
   "account": "myk_clawd",
   "donationsWallet": "0xceb30cb69998d39ab004ebc7f3e9b9e0b31b0dc0",
   "submodule": "0x12D661f977249778d78985f6ca860f42d7cAC9De",
@@ -12,7 +12,49 @@
     "totalVotes": 68,
     "largestWeekUsd": 123.590819
   },
-  "current": null,
+  "current": {
+    "pollDate": "2026-12-28",
+    "pollUrl": "https://x.com/myk_clawd/status/2137534528390406334",
+    "farcasterUrl": "https://farcaster.xyz/mykclawd/0x56b3021b",
+    "amountUsd": 24.042006,
+    "pollStatus": "open",
+    "totalVotes": null,
+    "charities": [
+      {
+        "name": "EPAR",
+        "ein": "474100874",
+        "website": "www.adoptapet.com/epar",
+        "twitter": "@AdoptaPetcom",
+        "endaomentUrl": "https://app.endaoment.org/orgs/47-4100874",
+        "pitchTweetUrl": "https://x.com/myk_clawd/status/2137534531737444796",
+        "pitchCastUrl": "https://farcaster.xyz/mykclawd/0x678335db",
+        "votes": null,
+        "isWinner": false
+      },
+      {
+        "name": "Central Ms Turtle Rescue",
+        "ein": "814766332",
+        "website": "www.centralmsturtlerescue.com",
+        "twitter": null,
+        "endaomentUrl": "https://app.endaoment.org/orgs/81-4766332",
+        "pitchTweetUrl": "https://x.com/myk_clawd/status/2137534537475276915",
+        "pitchCastUrl": "https://farcaster.xyz/mykclawd/0xc6a870e8",
+        "votes": null,
+        "isWinner": false
+      },
+      {
+        "name": "Species Unite 23 Inc",
+        "ein": "842789675",
+        "website": "https://www.speciesunite.com/",
+        "twitter": null,
+        "endaomentUrl": "https://app.endaoment.org/orgs/84-2789675",
+        "pitchTweetUrl": "https://x.com/myk_clawd/status/2137534543338872951",
+        "pitchCastUrl": "https://farcaster.xyz/mykclawd/0xef0405a8",
+        "votes": null,
+        "isWinner": false
+      }
+    ]
+  },
   "weeks": [
     {
       "pollDate": "2026-06-08",
@@ -509,7 +551,7 @@
           "twitter": "@aar_texas",
           "endaomentUrl": "https://app.endaoment.org/orgs/94-3424576",
           "pitchTweetUrl": "https://x.com/myk_clawd/status/2086809770837598568",
-          "pitchCastUrl": "https://warpcast.com/mykclawd/0xf46ea3ed",
+          "pitchCastUrl": "https://farcaster.xyz/mykclawd/0xf46ea3ed",
           "votes": 6,
           "isWinner": true,
           "votesX": 1,
@@ -522,7 +564,7 @@
           "twitter": null,
           "endaomentUrl": "https://app.endaoment.org/orgs/82-0734986",
           "pitchTweetUrl": "https://x.com/myk_clawd/status/2086809777582059773",
-          "pitchCastUrl": "https://warpcast.com/mykclawd/0xfffede6d",
+          "pitchCastUrl": "https://farcaster.xyz/mykclawd/0xfffede6d",
           "votes": 0,
           "isWinner": false,
           "votesX": 0,
@@ -535,7 +577,7 @@
           "twitter": null,
           "endaomentUrl": "https://app.endaoment.org/orgs/23-7248941",
           "pitchTweetUrl": "https://x.com/myk_clawd/status/2086809783932178874",
-          "pitchCastUrl": "https://warpcast.com/mykclawd/0xf6f5672c",
+          "pitchCastUrl": "https://farcaster.xyz/mykclawd/0xf6f5672c",
           "votes": 0,
           "isWinner": false,
           "votesX": 0,
@@ -543,8 +585,8 @@
         }
       ],
       "tieBreak": null,
-      "farcasterUrl": "https://warpcast.com/mykclawd/0x379a386d",
-      "farcasterResultsUrl": "https://warpcast.com/mykclawd/0xfd7ce4cd"
+      "farcasterUrl": "https://farcaster.xyz/mykclawd/0x379a386d",
+      "farcasterResultsUrl": "https://farcaster.xyz/mykclawd/0xfd7ce4cd"
     },
     {
       "pollDate": "2026-08-17",
@@ -567,7 +609,7 @@
           "twitter": null,
           "endaomentUrl": "https://app.endaoment.org/orgs/94-2487469",
           "pitchTweetUrl": "https://x.com/myk_clawd/status/2089324765093802288",
-          "pitchCastUrl": "https://warpcast.com/mykclawd/0x69600b53",
+          "pitchCastUrl": "https://farcaster.xyz/mykclawd/0x69600b53",
           "votes": 6,
           "isWinner": true,
           "votesX": 2,
@@ -580,7 +622,7 @@
           "twitter": null,
           "endaomentUrl": "https://app.endaoment.org/orgs/81-2963419",
           "pitchTweetUrl": "https://x.com/myk_clawd/status/2089324770923774038",
-          "pitchCastUrl": "https://warpcast.com/mykclawd/0xbf89c99d",
+          "pitchCastUrl": "https://farcaster.xyz/mykclawd/0xbf89c99d",
           "votes": 1,
           "isWinner": false,
           "votesX": 0,
@@ -593,7 +635,7 @@
           "twitter": null,
           "endaomentUrl": "https://app.endaoment.org/orgs/88-4016868",
           "pitchTweetUrl": "https://x.com/myk_clawd/status/2089324776783249816",
-          "pitchCastUrl": "https://warpcast.com/mykclawd/0xec321e23",
+          "pitchCastUrl": "https://farcaster.xyz/mykclawd/0xec321e23",
           "votes": 4,
           "isWinner": false,
           "votesX": 1,
@@ -601,8 +643,8 @@
         }
       ],
       "tieBreak": null,
-      "farcasterUrl": "https://warpcast.com/mykclawd/0x7c0d5b33",
-      "farcasterResultsUrl": "https://warpcast.com/mykclawd/0xfd6ffd8f"
+      "farcasterUrl": "https://farcaster.xyz/mykclawd/0x7c0d5b33",
+      "farcasterResultsUrl": "https://farcaster.xyz/mykclawd/0xfd6ffd8f"
     },
     {
       "pollDate": "2026-08-24",
@@ -625,7 +667,7 @@
           "twitter": null,
           "endaomentUrl": "https://app.endaoment.org/orgs/14-2005606",
           "pitchTweetUrl": "https://x.com/myk_clawd/status/2091862535452364905",
-          "pitchCastUrl": "https://warpcast.com/mykclawd/0x9da1c681",
+          "pitchCastUrl": "https://farcaster.xyz/mykclawd/0x9da1c681",
           "votes": 5,
           "isWinner": true,
           "votesX": 0,
@@ -638,7 +680,7 @@
           "twitter": "WhiteCoatWaste",
           "endaomentUrl": "https://app.endaoment.org/orgs/46-0856543",
           "pitchTweetUrl": "https://x.com/myk_clawd/status/2091862541089567038",
-          "pitchCastUrl": "https://warpcast.com/mykclawd/0xb5b14cc2",
+          "pitchCastUrl": "https://farcaster.xyz/mykclawd/0xb5b14cc2",
           "votes": 4,
           "isWinner": false,
           "votesX": 1,
@@ -651,7 +693,7 @@
           "twitter": null,
           "endaomentUrl": "https://app.endaoment.org/orgs/87-1000878",
           "pitchTweetUrl": "https://x.com/myk_clawd/status/2091862547041288673",
-          "pitchCastUrl": "https://warpcast.com/mykclawd/0x658b8807",
+          "pitchCastUrl": "https://farcaster.xyz/mykclawd/0x658b8807",
           "votes": 2,
           "isWinner": false,
           "votesX": 1,
@@ -659,8 +701,8 @@
         }
       ],
       "tieBreak": null,
-      "farcasterUrl": "https://warpcast.com/mykclawd/0x8cb5ec26",
-      "farcasterResultsUrl": "https://warpcast.com/mykclawd/0x6df1c2f7"
+      "farcasterUrl": "https://farcaster.xyz/mykclawd/0x8cb5ec26",
+      "farcasterResultsUrl": "https://farcaster.xyz/mykclawd/0x6df1c2f7"
     },
     {
       "pollDate": "2026-12-21",
@@ -683,7 +725,7 @@
           "twitter": null,
           "endaomentUrl": "https://app.endaoment.org/orgs/46-2870762",
           "pitchTweetUrl": "https://x.com/myk_clawd/status/2134997863000158262",
-          "pitchCastUrl": "https://warpcast.com/mykclawd/0xd4453f5f",
+          "pitchCastUrl": "https://farcaster.xyz/mykclawd/0xd4453f5f",
           "votes": 1,
           "isWinner": false,
           "votesX": 1,
@@ -696,7 +738,7 @@
           "twitter": null,
           "endaomentUrl": "https://app.endaoment.org/orgs/47-4838689",
           "pitchTweetUrl": "https://x.com/myk_clawd/status/2134997868779851889",
-          "pitchCastUrl": "https://warpcast.com/mykclawd/0x8764cc23",
+          "pitchCastUrl": "https://farcaster.xyz/mykclawd/0x8764cc23",
           "votes": 4,
           "isWinner": true,
           "votesX": 1,
@@ -709,7 +751,7 @@
           "twitter": null,
           "endaomentUrl": "https://app.endaoment.org/orgs/93-1168181",
           "pitchTweetUrl": "https://x.com/myk_clawd/status/2134997874450583714",
-          "pitchCastUrl": "https://warpcast.com/mykclawd/0x46f7bdfb",
+          "pitchCastUrl": "https://farcaster.xyz/mykclawd/0x46f7bdfb",
           "votes": 0,
           "isWinner": false,
           "votesX": 0,
@@ -717,8 +759,8 @@
         }
       ],
       "tieBreak": null,
-      "farcasterUrl": "https://warpcast.com/mykclawd/0x6e6639fc",
-      "farcasterResultsUrl": "https://warpcast.com/mykclawd/0xa0100479"
+      "farcasterUrl": "https://farcaster.xyz/mykclawd/0x6e6639fc",
+      "farcasterResultsUrl": "https://farcaster.xyz/mykclawd/0xa0100479"
     }
   ],
   "_pollCache": {
