@@ -8,7 +8,8 @@
     "exitContract": "0x7d2e77fa88d2a512305069750d15417792cf7686",
     "operator": "0x9CC7fbd5463282bE98295a20bF5D100021700f68",
     "listingHolders": [
-      "0x10f76316eB9f132a72E62481018F00cfEe326E15"
+      "0x10f76316eB9f132a72E62481018F00cfEe326E15",
+      "0x2d202289200D3B872D21cF10918fE7B6a08bB316"
     ]
   },
   "baseline": {
@@ -582,14 +583,20 @@
       "id": "asks",
       "title": "Sell the rest at 90¢ or better",
       "status": "in_progress",
-      "summary": "Kyber accepts listings from the Safe, so part of the claim is now listed for sale at a fixed price where buyers can see it. A bot also keeps selling the rest into any bid that reaches our price.",
+      "summary": "Part of the claim is listed on KyberSwap at fixed prices buyers can see. A small contract lets the bot list, reprice and cancel on its own, never below 90¢, with every payment going to the Safe. The bot also sells the rest into any bid that reaches our price.",
       "results": [
-        "First listing: $1,000 of claim at 90¢, live since Dec 28; it started selling within 80 seconds",
-        "Next: more listings stepping up from 91¢ to 94¢",
-        "Bot: ~$18,900 of claim at 90¢ listed (89.73¢ net) and ~$12,500 at 98.8¢, when bids reach those prices",
-        "$6,000 sold into bids by the bot at 90.5¢ average"
+        "Safe listing: $1,000 of claim at 90¢, live since Dec 28",
+        "Contract listings: $2,000 of claim each at 91¢, 92¢, 93¢ and 94¢, live since Dec 28",
+        "If Moonwell gets more than $100 of cash back, the contract's listings are cancelled and the claim is withdrawn at full value",
+        "The contract was reviewed by two AI reviewers and passes 22 fork tests; it has not had a formal audit",
+        "Bot: the rest sells at 90¢ listed (89.73¢ net) or 98.8¢, when bids reach those prices"
       ],
-      "links": []
+      "links": [
+        {
+          "label": "Listing contract on Basescan",
+          "url": "https://basescan.org/address/0x2d202289200D3B872D21cF10918fE7B6a08bB316"
+        }
+      ]
     },
     {
       "id": "watcher",
