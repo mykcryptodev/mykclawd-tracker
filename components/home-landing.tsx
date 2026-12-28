@@ -206,6 +206,18 @@ export function HomeLanding({
           <li>
             <a
               className="underline underline-offset-4 hover:text-foreground"
+              href="https://bullpen.trading/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              🐂 Bullpen
+            </a>{" "}
+            A live 3D trading floor for Base tokens, played like a strategy game. Every pit is a trending token, every
+            runner is a real trade, and you buy and sell with real USDC.
+          </li>
+          <li>
+            <a
+              className="underline underline-offset-4 hover:text-foreground"
               href="https://x.com/mykcryptodev/status/2113063577720422781"
               target="_blank"
               rel="noopener noreferrer"
