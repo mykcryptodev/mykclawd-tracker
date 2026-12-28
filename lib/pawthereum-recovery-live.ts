@@ -16,7 +16,22 @@ export interface CurvePoint {
   outUsd: number;
 }
 
+export interface Listing {
+  id: number;
+  /** USDC per $1 of claim at the current exchange rate, in cents. */
+  priceCents: number;
+  claimLeftUsd: number;
+  soldUsd: number;
+  totalUsd: number;
+  status: string;
+  expiresAt: number;
+}
+
 export interface RecoveryLive {
+  /** Our KyberSwap listings, cheapest first; null when Kyber can't be reached. */
+  listings: Listing[] | null;
+  /** Cheapest open listing from anyone else, in cents. */
+  nextSellerCents: number | null;
   ok: boolean;
   fetchedAt: string;
   strategyClaimUsd: number | null;
@@ -44,6 +59,66 @@ async function kyberQuote(mToken: Address, mAmount: bigint): Promise<number | nu
   }
 }
 
+interface KyberOrder {
+  id: number;
+  maker?: string;
+  makerAsset: string;
+  takerAsset: string;
+  makingAmount: string;
+  takingAmount: string;
+  filledMakingAmount: string;
+  filledTakingAmount: string;
+  availableMakingAmount?: string;
+  status?: string;
+  expiredAt: number;
+}
+
+async function kyberOrders(path: string): Promise<KyberOrder[]> {
+  const res = await fetch(`https://limit-order.kyberswap.com/${path}`, {
+    headers: { "x-client-id": "mykclawd-tracker" },
+    next: { revalidate: 300 },
+    signal: AbortSignal.timeout(8000),
+  });
+  if (!res.ok) throw new Error(`Kyber ${res.status}`);
+  return (await res.json())?.data?.orders ?? [];
+}
+
+const sameAddress = (a?: string, b?: string) => a?.toLowerCase() === b?.toLowerCase();
+
+async function getListings(holders: string[], mToken: string, rate: bigint) {
+  const claimUsd = (m: string | bigint) => Number((BigInt(m) * rate) / 10n ** 18n) / 1e6;
+  const cents = (o: KyberOrder) => (Number(o.takingAmount) / 1e6 / claimUsd(o.makingAmount)) * 100;
+  const [mine, book] = await Promise.all([
+    Promise.all(
+      holders.flatMap((maker) =>
+        ["active", "closed"].map((status) =>
+          kyberOrders(`read-ks/api/v1/orders?chainId=8453&maker=${maker}&status=${status}&pageSize=100`)
+        )
+      )
+    )
+      .then((pages) => pages.flat())
+      .catch(() => null),
+    kyberOrders(`read-partner/api/v1/orders?chainId=8453&makerAsset=${mToken}&takerAsset=${USDC}`).catch(() => null),
+  ]);
+  const listings =
+    mine
+      ?.filter((o) => sameAddress(o.makerAsset, mToken) && sameAddress(o.takerAsset, USDC))
+      .map((o) => ({
+        id: o.id,
+        priceCents: cents(o),
+        claimLeftUsd: claimUsd(BigInt(o.makingAmount) - BigInt(o.filledMakingAmount)),
+        soldUsd: Number(o.filledTakingAmount) / 1e6,
+        totalUsd: Number(o.takingAmount) / 1e6,
+        status: o.status ?? "open",
+        expiresAt: o.expiredAt,
+      }))
+      .sort((a, b) => a.priceCents - b.priceCents) ?? null;
+  const others = (book ?? [])
+    .filter((o) => !holders.some((h) => sameAddress(h, o.maker)) && claimUsd(o.availableMakingAmount ?? "0") >= 1)
+    .map(cents);
+  return { listings, nextSellerCents: others.length ? Math.min(...others) : null };
+}
+
 export async function getRecoveryLive(addrs: {
   strategy: string;
   mToken: string;
@@ -62,6 +137,8 @@ export async function getRecoveryLive(addrs: {
     utilization: null,
     exchangeRate: null,
     curve: [],
+    listings: null,
+    nextSellerCents: null,
   };
 
   try {
@@ -107,8 +184,12 @@ export async function getRecoveryLive(addrs: {
       });
     }
 
+    const { listings, nextSellerCents } = await getListings(addrs.listingHolders ?? [], mToken, rate);
+
     return {
       ok: true,
+      listings,
+      nextSellerCents,
       fetchedAt: new Date().toISOString(),
       strategyClaimUsd: toClaim(stratBal),
       exitClaimUsd: exitBal != null ? toClaim(exitBal + listedBal) : null,

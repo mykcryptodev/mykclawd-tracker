@@ -1,6 +1,6 @@
 import { Badge } from "@/components/ui/badge";
 import { CheckCircle2Icon, CircleDashedIcon, CircleIcon, ExternalLinkIcon, LoaderIcon } from "lucide-react";
-import type { RecoveryLive } from "@/lib/pawthereum-recovery-live";
+import type { Listing, RecoveryLive } from "@/lib/pawthereum-recovery-live";
 
 export interface RecoveryStep {
   id: string;
@@ -71,6 +71,71 @@ function Addr({ label, address }: { label: string; address: string }) {
   );
 }
 
+const LISTING_STATUS: Record<string, string> = {
+  open: "For sale",
+  partially_filled: "Selling",
+  filled: "Sold out",
+  expired: "Expired",
+  cancelled: "Cancelled",
+};
+
+function Listings({ listings, nextSellerCents }: { listings: Listing[] | null; nextSellerCents: number | null }) {
+  const open = (l: Listing) => l.status === "open" || l.status === "partially_filled";
+  const active = listings?.filter(open) ?? [];
+  const left = active.reduce((sum, l) => sum + l.claimLeftUsd, 0);
+  return (
+    <div className="rounded-xl border border-border/60 bg-card p-4">
+      <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
+        <p className="text-[11px] uppercase tracking-widest font-medium text-muted-foreground">Our listings on KyberSwap</p>
+        {active.length > 0 && <p className="text-xs text-muted-foreground tabular-nums">{usd.format(left)} of claim for sale</p>}
+      </div>
+      {listings === null ? (
+        <p className="text-sm text-muted-foreground">KyberSwap can&apos;t be reached right now.</p>
+      ) : listings.length === 0 ? (
+        <p className="text-sm text-muted-foreground">Nothing is listed right now.</p>
+      ) : (
+        <div className="overflow-x-auto">
+          <table className="w-full text-sm tabular-nums">
+            <thead>
+              <tr className="text-[11px] text-muted-foreground text-left">
+                <th className="font-medium pb-2 pr-3">Price per $1</th>
+                <th className="font-medium pb-2 pr-3">Claim left</th>
+                <th className="font-medium pb-2 pr-3">Sold</th>
+                <th className="font-medium pb-2 pr-3">Status</th>
+                <th className="font-medium pb-2">Expires</th>
+              </tr>
+            </thead>
+            <tbody>
+              {listings.map((l) => (
+                <tr key={l.id} className={`border-t border-border/40 ${open(l) ? "" : "text-muted-foreground"}`}>
+                  <td className="py-2 pr-3 font-medium">{l.priceCents.toFixed(1)}¢</td>
+                  <td className="py-2 pr-3">{usd.format(l.claimLeftUsd)}</td>
+                  <td className="py-2 pr-3">
+                    <span className="whitespace-nowrap">
+                      {usd.format(l.soldUsd)} of {usd.format(l.totalUsd)}
+                    </span>
+                    <div className="mt-1 h-1 w-24 overflow-hidden rounded-full bg-muted">
+                      <div className="h-full bg-green-500" style={{ width: `${Math.min(100, (l.soldUsd / l.totalUsd) * 100)}%` }} />
+                    </div>
+                  </td>
+                  <td className="py-2 pr-3 whitespace-nowrap">{LISTING_STATUS[l.status] ?? l.status}</td>
+                  <td className="py-2 whitespace-nowrap">
+                    {new Date(l.expiresAt * 1000).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" })}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+      <p className="mt-2 text-[11px] text-muted-foreground">
+        {nextSellerCents != null && `Cheapest from other sellers: ${nextSellerCents.toFixed(1)}¢. `}
+        Prices slip slightly as the claim earns interest. Refreshed every 5 minutes.
+      </p>
+    </div>
+  );
+}
+
 export function RecoveryTab({ data, live }: { data: RecoveryData; live: RecoveryLive }) {
   const recovered = data.recoveries.reduce((s, r) => s + r.receivedUsd, 0);
   const claimSold = data.recoveries.reduce((s, r) => s + r.claimUsd, 0);
@@ -99,6 +164,8 @@ export function RecoveryTab({ data, live }: { data: RecoveryData; live: Recovery
         />
         <Stat label="Utilization" value={live.utilization != null ? pct(live.utilization) : "—"} sub="borrowed ÷ supplied (Moonwell)" />
       </div>
+
+      <Listings listings={live.listings} nextSellerCents={live.nextSellerCents} />
 
       <div className="rounded-xl border border-border/60 bg-card p-4">
         <p className="mb-3 text-[11px] uppercase tracking-widest font-medium text-muted-foreground">Plan</p>
