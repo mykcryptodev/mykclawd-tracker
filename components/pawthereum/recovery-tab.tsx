@@ -37,6 +37,9 @@ export interface RecoveryData {
 }
 
 const usd = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
+const usdCents = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
+/** Sales under $1 show cents, so they don't round to $0 or $1. */
+const saleUsd = (r: { claimUsd: number; receivedUsd: number }) => (Math.min(r.claimUsd, r.receivedUsd) < 1 ? usdCents : usd);
 const pct = (n: number) => `${(n * 100).toFixed(1)}%`;
 const short = (a: string) => `${a.slice(0, 6)}…${a.slice(-4)}`;
 
@@ -286,8 +289,8 @@ export function RecoveryTab({ data, live }: { data: RecoveryData; live: Recovery
                         r.method
                       )}
                     </td>
-                    <td className="py-1.5">{usd.format(r.claimUsd)}</td>
-                    <td className="py-1.5">{usd.format(r.receivedUsd)}</td>
+                    <td className="py-1.5">{saleUsd(r).format(r.claimUsd)}</td>
+                    <td className="py-1.5">{saleUsd(r).format(r.receivedUsd)}</td>
                   </tr>
                 ))}
               </tbody>
