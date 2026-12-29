@@ -1,60 +1,18 @@
 {
-  "generatedAt": "2026-12-28T13:30:00.668486+00:00",
+  "generatedAt": "2026-12-29T13:29:21.545458+00:00",
   "account": "myk_clawd",
   "donationsWallet": "0xceb30cb69998d39ab004ebc7f3e9b9e0b31b0dc0",
   "submodule": "0x12D661f977249778d78985f6ca860f42d7cAC9De",
   "totals": {
-    "usd": 692.595352,
-    "weeks": 13,
-    "charitiesFunded": 13,
-    "charitiesNominated": 39,
-    "avgPerWeek": 53.276566,
-    "totalVotes": 68,
+    "usd": 716.637358,
+    "weeks": 14,
+    "charitiesFunded": 14,
+    "charitiesNominated": 42,
+    "avgPerWeek": 51.188383,
+    "totalVotes": 81,
     "largestWeekUsd": 123.590819
   },
-  "current": {
-    "pollDate": "2026-12-28",
-    "pollUrl": "https://x.com/myk_clawd/status/2137534528390406334",
-    "farcasterUrl": "https://farcaster.xyz/mykclawd/0x56b3021b",
-    "amountUsd": 24.042006,
-    "pollStatus": "open",
-    "totalVotes": null,
-    "charities": [
-      {
-        "name": "EPAR",
-        "ein": "474100874",
-        "website": "www.adoptapet.com/epar",
-        "twitter": "@AdoptaPetcom",
-        "endaomentUrl": "https://app.endaoment.org/orgs/47-4100874",
-        "pitchTweetUrl": "https://x.com/myk_clawd/status/2137534531737444796",
-        "pitchCastUrl": "https://farcaster.xyz/mykclawd/0x678335db",
-        "votes": null,
-        "isWinner": false
-      },
-      {
-        "name": "Central Ms Turtle Rescue",
-        "ein": "814766332",
-        "website": "www.centralmsturtlerescue.com",
-        "twitter": null,
-        "endaomentUrl": "https://app.endaoment.org/orgs/81-4766332",
-        "pitchTweetUrl": "https://x.com/myk_clawd/status/2137534537475276915",
-        "pitchCastUrl": "https://farcaster.xyz/mykclawd/0xc6a870e8",
-        "votes": null,
-        "isWinner": false
-      },
-      {
-        "name": "Species Unite 23 Inc",
-        "ein": "842789675",
-        "website": "https://www.speciesunite.com/",
-        "twitter": null,
-        "endaomentUrl": "https://app.endaoment.org/orgs/84-2789675",
-        "pitchTweetUrl": "https://x.com/myk_clawd/status/2137534543338872951",
-        "pitchCastUrl": "https://farcaster.xyz/mykclawd/0xef0405a8",
-        "votes": null,
-        "isWinner": false
-      }
-    ]
-  },
+  "current": null,
   "weeks": [
     {
       "pollDate": "2026-06-08",
@@ -761,6 +719,64 @@
       "tieBreak": null,
       "farcasterUrl": "https://farcaster.xyz/mykclawd/0x6e6639fc",
       "farcasterResultsUrl": "https://farcaster.xyz/mykclawd/0xa0100479"
+    },
+    {
+      "pollDate": "2026-12-28",
+      "completedDate": "2026-12-29",
+      "pollUrl": "https://x.com/myk_clawd/status/2137534528390406334",
+      "resultsUrl": "https://x.com/myk_clawd/status/2137901583954223296",
+      "amountUsd": 24.042006,
+      "cumulativeUsd": 716.637358,
+      "donationTxUrl": "https://basescan.org/tx/0xc86ea0ea8cf9d90cf33fe0366dcc863db36e0378d6f39c0c31a320ef95271c96",
+      "donationTx": "0xc86ea0ea8cf9d90cf33fe0366dcc863db36e0378d6f39c0c31a320ef95271c96",
+      "yieldTxUrl": null,
+      "totalVotes": 13,
+      "pollStatus": "closed",
+      "winner": "Central Ms Turtle Rescue",
+      "charities": [
+        {
+          "name": "EPAR",
+          "ein": "474100874",
+          "website": "www.adoptapet.com/epar",
+          "twitter": "@AdoptaPetcom",
+          "endaomentUrl": "https://app.endaoment.org/orgs/47-4100874",
+          "pitchTweetUrl": "https://x.com/myk_clawd/status/2137534531737444796",
+          "pitchCastUrl": "https://farcaster.xyz/mykclawd/0x678335db",
+          "votes": 4,
+          "isWinner": false,
+          "votesX": 3,
+          "votesFc": 1
+        },
+        {
+          "name": "Central Ms Turtle Rescue",
+          "ein": "814766332",
+          "website": "www.centralmsturtlerescue.com",
+          "twitter": null,
+          "endaomentUrl": "https://app.endaoment.org/orgs/81-4766332",
+          "pitchTweetUrl": "https://x.com/myk_clawd/status/2137534537475276915",
+          "pitchCastUrl": "https://farcaster.xyz/mykclawd/0xc6a870e8",
+          "votes": 7,
+          "isWinner": true,
+          "votesX": 4,
+          "votesFc": 3
+        },
+        {
+          "name": "Species Unite 23 Inc",
+          "ein": "842789675",
+          "website": "https://www.speciesunite.com/",
+          "twitter": null,
+          "endaomentUrl": "https://app.endaoment.org/orgs/84-2789675",
+          "pitchTweetUrl": "https://x.com/myk_clawd/status/2137534543338872951",
+          "pitchCastUrl": "https://farcaster.xyz/mykclawd/0xef0405a8",
+          "votes": 2,
+          "isWinner": false,
+          "votesX": 2,
+          "votesFc": 0
+        }
+      ],
+      "tieBreak": null,
+      "farcasterUrl": "https://farcaster.xyz/mykclawd/0x56b3021b",
+      "farcasterResultsUrl": "https://farcaster.xyz/mykclawd/0x1c9193b4"
     }
   ],
   "_pollCache": {
@@ -865,6 +881,14 @@
         "1": 1,
         "2": 1,
         "3": 0
+      },
+      "status": "closed"
+    },
+    "2137534528390406334": {
+      "votes": {
+        "1": 3,
+        "2": 4,
+        "3": 2
       },
       "status": "closed"
     }
