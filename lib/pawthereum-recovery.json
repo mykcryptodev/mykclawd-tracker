@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-29T12:40:54Z",
+  "updatedAt": "2026-12-29T13:25:56Z",
   "summary": "The Pawthereum endowment's ~$117K in Mamo is stuck in Moonwell's Base USDC market, which has been 100% utilized with bad debt since the August MAMO exploit. Mamo's automation can only migrate the position all at once, and withdrawals are first-come-first-served against bots. Plan: sell the top of the position into existing KyberSwap bids at ~92¢, post our own asks for the rest, and run a same-block redeem watcher for any repayment — all through an audited contract that can only pay the Safe.",
   "addresses": {
     "safe": "0x10f76316eB9f132a72E62481018F00cfEe326E15",
@@ -744,6 +744,38 @@
       "claimUsd": 0.69,
       "receivedUsd": 0.62,
       "tx": "0x851f0f229d36b2a14b8116db2bcab65e4f1ae3849120ed9998cd714137ac23e8"
+    },
+    {
+      "id": "0x86b2e312d6-27",
+      "date": "2026-12-29",
+      "method": "Our Kyber listing, sale #47 (90.0¢)",
+      "claimUsd": 0.37,
+      "receivedUsd": 0.33,
+      "tx": "0x86b2e312d6d74e01c4557cb88f367bff941a72aa6d461738084594079ac29798"
+    },
+    {
+      "id": "0x701a3242e4-26",
+      "date": "2026-12-29",
+      "method": "Our Kyber listing, sale #48 (90.0¢)",
+      "claimUsd": 0.81,
+      "receivedUsd": 0.73,
+      "tx": "0x701a3242e4f20c449577f8a2a22e1dd950b83a63af5580f14e2aacbd71834e7e"
+    },
+    {
+      "id": "0x0a183cbe89-30",
+      "date": "2026-12-29",
+      "method": "Our Kyber listing, sale #49 (90.0¢)",
+      "claimUsd": 0.74,
+      "receivedUsd": 0.66,
+      "tx": "0x0a183cbe893bf93b54f3b3df15f783680f566aa2fc47b15752ecb2ab8532b960"
+    },
+    {
+      "id": "0x622c0eb490-3",
+      "date": "2026-12-29",
+      "method": "Our Kyber listing, sale #50 (90.0¢)",
+      "claimUsd": 0.42,
+      "receivedUsd": 0.38,
+      "tx": "0x622c0eb4900f52017e610039efedaf2fa1e9b002b9d4ae22bc4cc466af0e3092"
     }
   ],
   "steps": [
@@ -936,9 +968,9 @@
     }
   ],
   "damages": {
-    "claimSoldUsd": 86764.58,
-    "receivedUsd": 80350.68,
-    "priceImpactLossUsd": 6413.9,
-    "asOf": "2026-12-29T12:40Z"
+    "claimSoldUsd": 86766.91,
+    "receivedUsd": 80352.78,
+    "priceImpactLossUsd": 6414.14,
+    "asOf": "2026-12-29T13:25Z"
   }
 }
