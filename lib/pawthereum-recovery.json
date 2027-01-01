@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T08:06:36Z",
+  "updatedAt": "2027-01-01T08:21:36Z",
   "summary": "The Pawthereum endowment's ~$117K in Mamo is stuck in Moonwell's Base USDC market, which has been 100% utilized with bad debt since the August MAMO exploit. Mamo's automation can only migrate the position all at once, and withdrawals are first-come-first-served against bots. Plan: sell the top of the position into existing KyberSwap bids at ~92¢, post our own asks for the rest, and run a same-block redeem watcher for any repayment — all through an audited contract that can only pay the Safe.",
   "addresses": {
     "safe": "0x10f76316eB9f132a72E62481018F00cfEe326E15",
@@ -2624,6 +2624,14 @@
       "claimUsd": 0.16,
       "receivedUsd": 0.14,
       "tx": "0x226bb3cd465215a40f9ce854895d0be0a8751a415c29a9fbad81bcdfc3b77676"
+    },
+    {
+      "id": "0x34f89da1b2-23",
+      "date": "2027-01-01",
+      "method": "Our Kyber listing, sale #282 (90.9¢)",
+      "claimUsd": 0.16,
+      "receivedUsd": 0.14,
+      "tx": "0x34f89da1b2725e3355787bb9110824f88cb34b241d41b7d9e4c9328b086356db"
     }
   ],
   "steps": [
@@ -2816,9 +2824,9 @@
     }
   ],
   "damages": {
-    "claimSoldUsd": 88956.29,
-    "receivedUsd": 82343.8,
-    "priceImpactLossUsd": 6612.49,
-    "asOf": "2027-01-01T08:06Z"
+    "claimSoldUsd": 88956.45,
+    "receivedUsd": 82343.95,
+    "priceImpactLossUsd": 6612.5,
+    "asOf": "2027-01-01T08:21Z"
   }
 }
